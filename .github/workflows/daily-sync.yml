@@ -1,0 +1,55 @@
+# Daily READ-ONLY run: scrape the website, pull the CRM, rebuild review cards and
+# the reconciliation report, and commit them back so the next review (and the
+# next run) sees today's state. It never writes to the CRM: the pipeline only
+# builds a read-only client. Writes happen only from the local review app.
+#
+# Deliberately NOT run here: `pipeline.py --verify-key` (a one-time gate before
+# the first review; it stops matching once changes are approved).
+#
+# Setup: repo Settings -> Secrets and variables -> Actions -> New secret CRM_TOKEN
+name: daily-sync
+
+on:
+  schedule:
+    - cron: "0 11 * * *"     # every day 11:00 UTC (6-7am US Eastern)
+  workflow_dispatch: {}      # "Run workflow" button for demos
+
+permissions:
+  contents: write            # to commit out/ and data/ back to the repo
+
+concurrency:
+  group: daily-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Tests (offline, fake CRM)
+        run: python -m pytest -q
+
+      - name: Dry run (read-only) - builds out/report.md and out/proposals.json
+        env:
+          CRM_TOKEN: ${{ secrets.CRM_TOKEN }}
+        run: python pipeline.py
+
+      - name: Add report to the run summary
+        run: cat out/report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit report and scraped website data
+        run: |
+          git config user.name "bellhaven-sync bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add out data
+          git diff --cached --quiet || git commit -m "Daily sync report $(date -u +%F)"
+          git push

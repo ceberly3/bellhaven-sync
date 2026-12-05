@@ -36,8 +36,8 @@ def save_json(path, data):
     Path(path).write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
-def load_decisions():
-    return load_json(DECISIONS_FILE, {"decisions": {}, "history": []})
+def load_decisions(path=DECISIONS_FILE):
+    return load_json(path, {"decisions": {}, "history": []})
 
 
 def save_decisions(decisions, path=DECISIONS_FILE):

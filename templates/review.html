@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bellhaven CRM sync - review</title>
+<style>
+  body { font-family: system-ui, Segoe UI, Arial, sans-serif; margin: 0; background: #f5f5f2; color: #222; }
+  header { background: #2E5D50; color: #fff; padding: 14px 24px; }
+  header h1 { margin: 0; font-size: 20px; font-weight: 600; }
+  main { max-width: 1150px; margin: 0 auto; padding: 18px 24px 80px; }
+  .bar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; background: #fff; border: 1px solid #ddd; padding: 12px 14px; border-radius: 6px; }
+  .pill { padding: 3px 9px; border-radius: 10px; font-size: 13px; }
+  .good { background: #e3f1e6; color: #1d5c2c; } .warn { background: #fdecea; color: #8a1c13; } .muted { color: #666; font-size: 13px; }
+  .flash { padding: 10px 14px; margin: 10px 0; border-radius: 6px; white-space: pre-wrap; }
+  .flash.ok { background: #e3f1e6; } .flash.error { background: #fdecea; }
+  h2 { margin: 26px 0 8px; font-size: 17px; color: #2E5D50; }
+  .card { background: #fff; border: 1px solid #ddd; border-radius: 6px; margin: 12px 0; padding: 12px 16px; }
+  .card h3 { margin: 0 0 6px; font-size: 15px; }
+  .type { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; background: #EFE8D2; color: #6d5716; padding: 2px 7px; border-radius: 3px; margin-right: 6px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 6px 0; }
+  th, td { border-bottom: 1px solid #eee; text-align: left; padding: 4px 6px; vertical-align: top; }
+  tr.diff td { background: #fff4cc; }
+  ul.rule { margin: 4px 0 8px 18px; padding: 0; font-size: 13px; }
+  pre { background: #f7f7f7; border: 1px solid #eee; padding: 8px; font-size: 12px; overflow-x: auto; margin: 4px 0; }
+  details summary { cursor: pointer; font-size: 13px; color: #2E5D50; }
+  .actions { margin-top: 8px; display: flex; gap: 8px; }
+  button { font-size: 14px; padding: 6px 14px; border-radius: 4px; border: 1px solid #999; background: #fff; cursor: pointer; }
+  button.approve { background: #2E5D50; color: #fff; border-color: #2E5D50; }
+  button.reject { background: #fff; color: #8a1c13; border-color: #8a1c13; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  form { display: inline; }
+</style>
+</head>
+<body>
+<header><h1>Bellhaven CRM sync - review ({{ cards|length }} open card{{ '' if cards|length == 1 else 's' }})</h1></header>
+<main>
+  {% for category, message in get_flashed_messages(with_categories=true) %}
+    <div class="flash {{ category }}">{{ message }}</div>
+  {% endfor %}
+
+  <div class="bar">
+    <span class="pill {{ 'good' if before_ok else 'warn' }}">Before snapshot {{ today }}: {{ 'saved' if before_ok else 'MISSING (Approve is disabled)' }}</span>
+    {% if not before_ok %}<form method="post" action="/snapshot/before"><button>Take BEFORE snapshot</button></form>{% endif %}
+    <span class="pill {{ 'good' if after_ok else '' }}">After snapshot: {{ 'saved' if after_ok else 'not yet' }}</span>
+    <form method="post" action="/snapshot/after"><button>Take AFTER snapshot</button></form>
+    <span class="muted">Website scraped {{ result.website.scraped }} (homepage says {{ result.website.homepage_count }}, directory {{ result.website.directory_count }})</span>
+  </div>
+
+  <h2>Reconciliation</h2>
+  <div class="bar">
+    {% set lb = result.location_buckets.values()|list %}
+    <span>Website locations: confident {{ lb.count('confident') }} · needs fix {{ lb.count('needs_fix') }} · needs review {{ lb.count('needs_review') }} · new {{ lb.count('new') }} = {{ lb|length }}</span>
+    {% set fb = [] %}{% for v in result.family_buckets.values() %}{% set _ = fb.extend(v) %}{% endfor %}
+    <span>Family accounts: matched {{ fb.count('matched') }} · duplicate {{ fb.count('duplicate') }} · CHOW old {{ fb.count('chow_old') }} · orphan {{ fb.count('orphan') }} · possible match {{ fb.count('possible_match') }} · corporate {{ fb.count('corporate_office') }} = {{ result.family_buckets|length }}</span>
+    {% if result.gaps %}<span class="pill warn">GAPS: {{ result.gaps|join('; ') }}</span>{% else %}<span class="pill good">No gaps</span>{% endif %}
+  </div>
+
+  {% if not cards %}<h2>Nothing to review: re-run check passes (0 open cards).</h2>{% endif %}
+
+  {% set ns = namespace(last='') %}
+  {% for c in cards %}
+    {% if c.type != ns.last %}<h2>{{ type_label[c.type] }}</h2>{% set ns.last = c.type %}{% endif %}
+    <div class="card" id="{{ c.id }}">
+      <h3><span class="type">{{ c.type }}</span>{{ c.title }}</h3>
+      <div class="muted">card {{ c.id }}{% if c.location %} · <a href="{{ c.location.url }}" target="_blank">website page</a>{% endif %}
+        {% if c.evidence and c.evidence.score is not none %} · match score {{ c.evidence.score }}/100{% endif %}</div>
+      <b style="font-size:13px">Rule that fired</b>
+      <ul class="rule">{% for r in c.rule %}<li>{{ r }}</li>{% endfor %}</ul>
+
+      {% if c.evidence %}
+        <table>
+          <tr><th>Evidence</th><th>Website</th><th>CRM</th></tr>
+          {% for row in c.evidence.rows %}
+            <tr class="{{ 'diff' if row.differs else '' }}"><td>{{ row.field }}</td><td>{{ row.website }}</td><td>{{ row.crm }}</td></tr>
+          {% endfor %}
+        </table>
+        <div class="muted">Reasons: {{ c.evidence.reasons|join(' · ') }}</div>
+      {% endif %}
+
+      {% if c.survivor %}
+        <table>
+          <tr><th>Duplicate candidates</th><th>Parent</th><th>Tiebreaker scores (rules 1-7)</th><th></th></tr>
+          {% for s in c.survivor.candidates %}
+            <tr><td>{{ s.name }} ({{ s.account_id }})</td><td>{{ s.parent }}</td><td>{{ s.scores }}</td>
+                <td>{{ 'SURVIVOR' if s.account_id == c.survivor.account_id else 'duplicate' }}</td></tr>
+          {% endfor %}
+        </table>
+      {% endif %}
+
+      {% if c.changes %}
+        <table>
+          <tr><th>Account</th><th>Field</th><th>From</th><th>To</th></tr>
+          {% for ch in c.changes %}<tr><td>{{ ch.account_name }} ({{ ch.account_id }})</td><td>{{ ch.field }}</td><td>{{ ch['from'] }}</td><td><b>{{ ch.to }}</b></td></tr>{% endfor %}
+        </table>
+      {% endif %}
+
+      {% if c.api %}
+        <details><summary>Exact API calls on Approve ({{ c.ops|length }} write{{ '' if c.ops|length == 1 else 's' }})</summary>
+          {% for line in c.api %}<pre>{{ line }}</pre>{% endfor %}
+        </details>
+      {% else %}
+        <div class="muted">Approve writes nothing to the CRM: it records "same facility", and the next build turns it into a normal fix card.</div>
+      {% endif %}
+
+      <div class="actions">
+        <form method="post" action="/approve/{{ c.id }}"><button class="approve" {{ '' if before_ok else 'disabled' }}>
+          {{ 'Approve: same facility' if c.type == 'possible_match' else 'Approve and write' }}</button></form>
+        <form method="post" action="/reject/{{ c.id }}"><button class="reject">{{ 'Reject: not the same facility' if c.type == 'possible_match' else 'Reject' }}</button></form>
+      </div>
+    </div>
+  {% endfor %}
+
+  {% if failures %}
+    <h2>Recent failed approvals</h2>
+    {% for f in failures %}<div class="card"><b>{{ f.title }}</b><div class="muted">{{ f.decided_at }} · {{ f.result.error }} · steps: {{ f.result.steps }}</div></div>{% endfor %}
+  {% endif %}
+
+  <h2>Decided ({{ decided|length }})</h2>
+  <table>
+    <tr><th>When</th><th>Decision</th><th>Card</th><th>Result</th><th></th></tr>
+    {% for fp, d in decided %}
+      <tr><td>{{ d.decided_at }}</td><td>{{ d.decision }}</td><td>{{ d.title }} <span class="muted">({{ fp }})</span></td>
+          <td class="muted">{{ (d.result.steps|join(' | ')) if d.result else '' }}</td>
+          <td><form method="post" action="/reopen/{{ fp }}"><button>Reopen</button></form></td></tr>
+    {% endfor %}
+  </table>
+</main>
+</body>
+</html>
