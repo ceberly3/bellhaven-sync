@@ -89,7 +89,7 @@ STREET_ABBREVIATIONS = {
 }
 
 # Unit designators are dropped together with the word after them ("Suite 200").
-UNIT_PATTERN = re.compile(r"\b(suite|ste|unit|apt|apartment|bldg|building|#)\s*[\w-]+", re.IGNORECASE)
+UNIT_PATTERN = re.compile(r"(?:\b(?:suite|ste|unit|apt|apartment|bldg|building)\b\.?|#)\s*[\w-]+", re.IGNORECASE)
 
 
 def normalize_street(street):

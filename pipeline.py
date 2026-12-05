@@ -40,6 +40,32 @@ def load_decisions():
     return load_json(DECISIONS_FILE, {"decisions": {}, "history": []})
 
 
+def save_decisions(decisions, path=DECISIONS_FILE):
+    save_json(path, decisions)
+
+
+def record_decision(decisions, card, decision, result=None):
+    """Store an approve/reject by card fingerprint. Rejected cards are not shown again
+    until their underlying data changes (which changes the fingerprint). Approved
+    cards drop out on their own: the change is now in the CRM, so it is not proposed."""
+    entry = {"decision": decision, "card_type": card["type"], "title": card["title"], "accounts": card["accounts"],
+             "slug": (card.get("location") or {}).get("slug"), "candidate": card.get("candidate"),
+             "decided_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "result": result}
+    if decision in ("approved", "rejected"):
+        decisions["decisions"][card["id"]] = entry
+    decisions["history"].append(dict(entry, id=card["id"], event=decision))
+    return entry
+
+
+def reopen_decision(decisions, fp):
+    """Undo a decision made by mistake (the card comes back on the next build).
+    Reopening does not undo CRM writes; use the before snapshot for that."""
+    entry = decisions["decisions"].pop(fp, None)
+    if entry:
+        decisions["history"].append(dict(entry, id=fp, event="reopened", decided_at=datetime.now(timezone.utc).isoformat(timespec="seconds")))
+    return entry
+
+
 def get_website(no_scrape=False):
     if no_scrape and WEBSITE_FILE.exists():
         return load_json(WEBSITE_FILE, None)
