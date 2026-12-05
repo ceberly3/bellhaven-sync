@@ -1,0 +1,1529 @@
+{
+ "generated": "2026-12-05",
+ "source": "GET-only pull of /api/v1/accounts and /contacts on 2026-12-05 (121 accounts, 67 contacts) + website (35 locations)",
+ "bellhaven_parent_id": "0015QAPLGS3FVYEEEM",
+ "totals": {
+  "cards": 28,
+  "cards_approve": 26,
+  "cards_reject": 2,
+  "existing_changed": 25,
+  "new_accounts": 6,
+  "family_unchanged": 16,
+  "family_accounts_before": 41,
+  "other_accounts_unchanged": 79
+ },
+ "rows_by_rule": {
+  "R1": 7,
+  "R2": 2,
+  "R3": 3,
+  "create": 6,
+  "R4": 2,
+  "R5": 8,
+  "R6": 3
+ },
+ "after_invariants": [
+  "Each of the 35 website locations maps to exactly one Active Bellhaven-parented account with empty duplicate_of_account and chow_current_account",
+  "CHOW old accounts (Marietta, Tiffin, Sandusky): every field identical to before snapshot except chow_current_account",
+  "lifetime_revenue and outstanding_ar identical to before snapshot on every pre-existing account",
+  "Every account not listed in changes is identical to the before snapshot",
+  "Re-running the pipeline produces 0 proposals"
+ ],
+ "cards": [
+  {
+   "card": "C01",
+   "expected_decision": "Approve"
+  },
+  {
+   "card": "C02",
+   "expected_decision": "Approve"
+  },
+  {
+   "card": "C03",
+   "expected_decision": "Approve"
+  },
+  {
+   "card": "C04",
+   "expected_decision": "Approve"
+  },
+  {
+   "card": "C05",
+   "expected_decision": "Approve"
+  },
+  {
+   "card": "C06",
+   "expected_decision": "Approve"
+  },
+  {
+   "card": "C07",
+   "expected_decision": "Approve"
+  },
+  {
+   "card": "C08",
+   "expected_decision": "Approve"
+  },
+  {
+   "card": "C09",
+   "expected_decision": "Approve"
+  },
+  {
+   "card": "C10",
+   "expected_decision": "Approve"
+  },
+  {
+   "card": "C11",
+   "expected_decision": "Approve"
+  },
+  {
+   "card": "C12",
+   "expected_decision": "Approve"
+  },
+  {
+   "card": "C13",
+   "expected_decision": "Approve"
+  },
+  {
+   "card": "C14",
+   "expected_decision": "Approve"
+  },
+  {
+   "card": "C15",
+   "expected_decision": "Approve"
+  },
+  {
+   "card": "C16",
+   "expected_decision": "Approve"
+  },
+  {
+   "card": "C17",
+   "expected_decision": "Approve"
+  },
+  {
+   "card": "C18",
+   "expected_decision": "Approve"
+  },
+  {
+   "card": "C19",
+   "expected_decision": "Approve"
+  },
+  {
+   "card": "C20",
+   "expected_decision": "Approve"
+  },
+  {
+   "card": "C21",
+   "expected_decision": "Approve"
+  },
+  {
+   "card": "C22",
+   "expected_decision": "Approve"
+  },
+  {
+   "card": "C23",
+   "expected_decision": "Reject"
+  },
+  {
+   "card": "C24",
+   "expected_decision": "Reject"
+  },
+  {
+   "card": "C25",
+   "expected_decision": "Approve"
+  },
+  {
+   "card": "C26",
+   "expected_decision": "Approve"
+  },
+  {
+   "card": "C27",
+   "expected_decision": "Approve"
+  },
+  {
+   "card": "C28",
+   "expected_decision": "Approve"
+  }
+ ],
+ "changes": [
+  {
+   "key": "00191H7JR16471SZ34",
+   "account_id": "00191H7JR16471SZ34",
+   "card": "C01",
+   "rule": "R1 rename: matched on normalized street+zip (address evidence on card); website wins for name",
+   "note_summary": "Renamed from 'Bellhaven of Sycamore Ridge' to website name (/communities/bellhaven-at-sycamore-ridge); street+zip match",
+   "note_mode": "appended",
+   "current": {
+    "name": "Bellhaven of Sycamore Ridge",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "7420 Sycamore Ridge Dr",
+    "billing_city": "Miamisburg",
+    "billing_state": "OH",
+    "billing_zip": "45342",
+    "care_type": "Assisted Living",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0,
+    "parent_name": "Bellhaven Senior Living (Parent Account)"
+   },
+   "expected": {
+    "name": "Bellhaven at Sycamore Ridge",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "7420 Sycamore Ridge Dr",
+    "billing_city": "Miamisburg",
+    "billing_state": "OH",
+    "billing_zip": "45342",
+    "care_type": "Assisted Living",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0
+   }
+  },
+  {
+   "key": "001RJ0D7Z5MAZN5HX5",
+   "account_id": "001RJ0D7Z5MAZN5HX5",
+   "card": "C02",
+   "rule": "R1 rename: matched on normalized street+zip (address evidence on card); website wins for name",
+   "note_summary": "Renamed from 'Bellhaven Health Care Center of Ashland' to website name (/communities/bellhaven-healthcare-centre-of-ashland); street+zip match",
+   "note_mode": "appended",
+   "current": {
+    "name": "Bellhaven Health Care Center of Ashland",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "1631 Claremont Ave",
+    "billing_city": "Ashland",
+    "billing_state": "OH",
+    "billing_zip": "44805",
+    "care_type": "Skilled Nursing",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0,
+    "parent_name": "Bellhaven Senior Living (Parent Account)"
+   },
+   "expected": {
+    "name": "Bellhaven Healthcare Centre of Ashland",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "1631 Claremont Ave",
+    "billing_city": "Ashland",
+    "billing_state": "OH",
+    "billing_zip": "44805",
+    "care_type": "Skilled Nursing",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0
+   }
+  },
+  {
+   "key": "001RJU1X4NBWC1Q0G7",
+   "account_id": "001RJU1X4NBWC1Q0G7",
+   "card": "C03",
+   "rule": "R1 rename: matched on normalized street+zip (address evidence on card); website wins for name",
+   "note_summary": "Renamed from 'Riverbend Manor Care Center' to website name (/communities/bellhaven-of-chagrin-falls); street+zip match",
+   "note_mode": "appended",
+   "current": {
+    "name": "Riverbend Manor Care Center",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "150 River St",
+    "billing_city": "Chagrin Falls",
+    "billing_state": "OH",
+    "billing_zip": "44022",
+    "care_type": "Assisted Living",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0,
+    "parent_name": "Bellhaven Senior Living (Parent Account)"
+   },
+   "expected": {
+    "name": "Bellhaven of Chagrin Falls",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "150 River St",
+    "billing_city": "Chagrin Falls",
+    "billing_state": "OH",
+    "billing_zip": "44022",
+    "care_type": "Assisted Living",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0
+   }
+  },
+  {
+   "key": "0013NUZQHQUEZ8DXEG",
+   "account_id": "0013NUZQHQUEZ8DXEG",
+   "card": "C04",
+   "rule": "R1 rename: matched on normalized street+zip (address evidence on card); website wins for name",
+   "note_summary": "Renamed from 'Chesterton Senior Commons' to website name (/communities/bellhaven-of-chesterton); street+zip match",
+   "note_mode": "appended",
+   "current": {
+    "name": "Chesterton Senior Commons",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "1250 Northwest Franklin St",
+    "billing_city": "Chesterton",
+    "billing_state": "IN",
+    "billing_zip": "46304",
+    "care_type": "Skilled Nursing",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0,
+    "parent_name": "Bellhaven Senior Living (Parent Account)"
+   },
+   "expected": {
+    "name": "Bellhaven of Chesterton",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "1250 Northwest Franklin St",
+    "billing_city": "Chesterton",
+    "billing_state": "IN",
+    "billing_zip": "46304",
+    "care_type": "Skilled Nursing",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0
+   }
+  },
+  {
+   "key": "0017MN2JYAJBDS8WQZ",
+   "account_id": "0017MN2JYAJBDS8WQZ",
+   "card": "C05",
+   "rule": "R1 rename: matched on normalized street+zip (address evidence on card); website wins for name",
+   "note_summary": "Renamed from 'Sunny Acres Retirement Home' to website name (/communities/bellhaven-willow-creek); street+zip match",
+   "note_mode": "appended",
+   "current": {
+    "name": "Sunny Acres Retirement Home",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "8060 Willow Creek Lane",
+    "billing_city": "Portage",
+    "billing_state": "MI",
+    "billing_zip": "49024",
+    "care_type": "Memory Care",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0,
+    "parent_name": "Bellhaven Senior Living (Parent Account)"
+   },
+   "expected": {
+    "name": "Bellhaven Willow Creek",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "8060 Willow Creek Lane",
+    "billing_city": "Portage",
+    "billing_state": "MI",
+    "billing_zip": "49024",
+    "care_type": "Memory Care",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0
+   }
+  },
+  {
+   "key": "001TZCSTBZFM6K5BGN",
+   "account_id": "001TZCSTBZFM6K5BGN",
+   "card": "C06",
+   "rule": "R1 rename: matched on normalized street+zip (address evidence on card); website wins for name",
+   "note_summary": "Renamed from 'Bellhaven Rehab and Nursing of Grove City' to website name (/communities/bellhaven-rehabilitation-nursing-of-grove-city); street+zip match",
+   "note_mode": "appended",
+   "current": {
+    "name": "Bellhaven Rehab and Nursing of Grove City",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "3985 Broadway",
+    "billing_city": "Grove City",
+    "billing_state": "OH",
+    "billing_zip": "43123",
+    "care_type": "Skilled Nursing",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0,
+    "parent_name": "Bellhaven Senior Living (Parent Account)"
+   },
+   "expected": {
+    "name": "Bellhaven Rehabilitation & Nursing of Grove City",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "3985 Broadway",
+    "billing_city": "Grove City",
+    "billing_state": "OH",
+    "billing_zip": "43123",
+    "care_type": "Skilled Nursing",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0
+   }
+  },
+  {
+   "key": "0010KJFP601YNTZVDA",
+   "account_id": "0010KJFP601YNTZVDA",
+   "card": "C07",
+   "rule": "R1 rename: matched on normalized street+zip (address evidence on card); website wins for name",
+   "note_summary": "Renamed from 'Arbors at Bellhaven Dayton' to website name (/communities/the-arbors-at-bellhaven-dayton); street+zip match",
+   "note_mode": "appended",
+   "current": {
+    "name": "Arbors at Bellhaven Dayton",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "2210 Salem Ave",
+    "billing_city": "Dayton",
+    "billing_state": "OH",
+    "billing_zip": "45406",
+    "care_type": "Memory Care",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0,
+    "parent_name": "Bellhaven Senior Living (Parent Account)"
+   },
+   "expected": {
+    "name": "The Arbors at Bellhaven - Dayton",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "2210 Salem Ave",
+    "billing_city": "Dayton",
+    "billing_state": "OH",
+    "billing_zip": "45406",
+    "care_type": "Memory Care",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0
+   }
+  },
+  {
+   "key": "001NXP9X46CWEPSLSV",
+   "account_id": "001NXP9X46CWEPSLSV",
+   "card": "C08",
+   "rule": "R2 address fix: matched on name+city+zip+phone+admin; normalized street differs (PO Box vs street)",
+   "note_summary": "billing_street 'PO Box 517' -> website street; old value 'PO Box 517' recorded in note so billing can recover it",
+   "note_mode": "appended",
+   "current": {
+    "name": "Bellhaven of Ashtabula",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "PO Box 517",
+    "billing_city": "Ashtabula",
+    "billing_state": "OH",
+    "billing_zip": "44004",
+    "care_type": "Skilled Nursing",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0,
+    "parent_name": "Bellhaven Senior Living (Parent Account)"
+   },
+   "expected": {
+    "name": "Bellhaven of Ashtabula",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "3156 W Prospect Rd",
+    "billing_city": "Ashtabula",
+    "billing_state": "OH",
+    "billing_zip": "44004",
+    "care_type": "Skilled Nursing",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0
+   }
+  },
+  {
+   "key": "001CF3LDWVRGL09P4F",
+   "account_id": "001CF3LDWVRGL09P4F",
+   "card": "C09",
+   "rule": "R2 address fix: matched on name+street+city+phone+admin; zip differs",
+   "note_summary": "billing_zip '45626' -> '45662' per website",
+   "note_mode": "appended",
+   "current": {
+    "name": "Bellhaven of Portsmouth",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "2222 Gallia St",
+    "billing_city": "Portsmouth",
+    "billing_state": "OH",
+    "billing_zip": "45626",
+    "care_type": "Skilled Nursing",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0,
+    "parent_name": "Bellhaven Senior Living (Parent Account)"
+   },
+   "expected": {
+    "name": "Bellhaven of Portsmouth",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "2222 Gallia St",
+    "billing_city": "Portsmouth",
+    "billing_state": "OH",
+    "billing_zip": "45662",
+    "care_type": "Skilled Nursing",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0
+   }
+  },
+  {
+   "key": "001LGFPBJY4N9MB6KL",
+   "account_id": "001LGFPBJY4N9MB6KL",
+   "card": "C10",
+   "rule": "R3 re-parent: CHOW check revenue $47,000, AR $0 -> not both > 0 -> direct re-parent",
+   "note_summary": "Re-parented Harborview -> Bellhaven (website lists it); revenue $47,000, AR $0, so CHOW rule not triggered",
+   "note_mode": "appended",
+   "current": {
+    "name": "Bellhaven Crossings of Lima",
+    "parent_id": "001FJZYHR7MLFMNPLL",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "3115 N Cole St",
+    "billing_city": "Lima",
+    "billing_state": "OH",
+    "billing_zip": "45801",
+    "care_type": "Assisted Living",
+    "lifetime_revenue": 47000,
+    "outstanding_ar": 0,
+    "parent_name": "Harborview Care Group (Parent Account)"
+   },
+   "expected": {
+    "name": "Bellhaven Crossings of Lima",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "3115 N Cole St",
+    "billing_city": "Lima",
+    "billing_state": "OH",
+    "billing_zip": "45801",
+    "care_type": "Assisted Living",
+    "lifetime_revenue": 47000,
+    "outstanding_ar": 0
+   }
+  },
+  {
+   "key": "001UKEFGADQ8YCZ4YM",
+   "account_id": "001UKEFGADQ8YCZ4YM",
+   "card": "C11",
+   "rule": "R3 re-parent: CHOW check revenue $22,000, AR $0 -> not both > 0 -> direct re-parent",
+   "note_summary": "Parent set (none) -> Bellhaven (website homepage 'New this year'); revenue $22,000, AR $0, so CHOW rule not triggered",
+   "note_mode": "appended",
+   "current": {
+    "name": "Bellhaven Meadows of Findlay",
+    "parent_id": "",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "1800 N Blanchard St",
+    "billing_city": "Findlay",
+    "billing_state": "OH",
+    "billing_zip": "45840",
+    "care_type": "Assisted Living",
+    "lifetime_revenue": 22000,
+    "outstanding_ar": 0,
+    "parent_name": ""
+   },
+   "expected": {
+    "name": "Bellhaven Meadows of Findlay",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "1800 N Blanchard St",
+    "billing_city": "Findlay",
+    "billing_state": "OH",
+    "billing_zip": "45840",
+    "care_type": "Assisted Living",
+    "lifetime_revenue": 22000,
+    "outstanding_ar": 0
+   }
+  },
+  {
+   "key": "001H1JMVZWP46D5VUF",
+   "account_id": "001H1JMVZWP46D5VUF",
+   "card": "C12",
+   "rule": "R3 re-parent + R1 rename: CHOW check revenue $0, AR $0 -> direct re-parent",
+   "note_summary": "Renamed from 'Cedar Trail of Zanesville' and re-parented Cedar Trail -> Bellhaven; revenue $0, AR $0, so CHOW rule not triggered",
+   "note_mode": "appended",
+   "current": {
+    "name": "Cedar Trail of Zanesville",
+    "parent_id": "001FWSQ30SFW6S7604",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "2680 Maple Avenue",
+    "billing_city": "Zanesville",
+    "billing_state": "OH",
+    "billing_zip": "43701",
+    "care_type": "Skilled Nursing",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0,
+    "parent_name": "Cedar Trail Communities (Parent Account)"
+   },
+   "expected": {
+    "name": "Bellhaven of Zanesville",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "2680 Maple Avenue",
+    "billing_city": "Zanesville",
+    "billing_state": "OH",
+    "billing_zip": "43701",
+    "care_type": "Skilled Nursing",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0
+   }
+  },
+  {
+   "key": "NEW-MARIETTA",
+   "account_id": "NEW",
+   "card": "C13",
+   "rule": "R4 CHOW: revenue $51,250 > 0 AND AR $3,800 > 0 -> new account under Bellhaven, old left as is",
+   "note_summary": "Created as CHOW successor of 001A34WFSUYHCRBLFT (Cedar Trail Communities (Parent Account)); old account kept for billing history",
+   "note_mode": "set",
+   "current": null,
+   "expected": {
+    "name": "Bellhaven of Marietta",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "805 Colegate Dr",
+    "billing_city": "Marietta",
+    "billing_state": "OH",
+    "billing_zip": "45750",
+    "care_type": "Skilled Nursing",
+    "phone": "(614) 337-1967",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0,
+    "created_by_candidate": true
+   }
+  },
+  {
+   "key": "001A34WFSUYHCRBLFT",
+   "account_id": "001A34WFSUYHCRBLFT",
+   "card": "C13",
+   "rule": "R4 CHOW: revenue $51,250 > 0 AND AR $3,800 > 0 -> new account under Bellhaven, old left as is",
+   "note_summary": "(none: CHOW old account left exactly as it is)",
+   "note_mode": "unchanged",
+   "current": {
+    "name": "Bellhaven of Marietta",
+    "parent_id": "001FWSQ30SFW6S7604",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "805 Colegate Drive",
+    "billing_city": "Marietta",
+    "billing_state": "OH",
+    "billing_zip": "45750",
+    "care_type": "Skilled Nursing",
+    "lifetime_revenue": 51250,
+    "outstanding_ar": 3800,
+    "parent_name": "Cedar Trail Communities (Parent Account)"
+   },
+   "expected": {
+    "name": "Bellhaven of Marietta",
+    "parent_id": "001FWSQ30SFW6S7604",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "NEW:NEW-MARIETTA",
+    "billing_street": "805 Colegate Drive",
+    "billing_city": "Marietta",
+    "billing_state": "OH",
+    "billing_zip": "45750",
+    "care_type": "Skilled Nursing",
+    "lifetime_revenue": 51250,
+    "outstanding_ar": 3800
+   }
+  },
+  {
+   "key": "NEW-TIFFIN",
+   "account_id": "NEW",
+   "card": "C14",
+   "rule": "R4 CHOW: revenue $84,000 > 0 AND AR $12,400 > 0 -> new account under Bellhaven, old left as is",
+   "note_summary": "Created as CHOW successor of 001U6RW32TY0WSXZZB (Cedar Trail Communities (Parent Account)); old account kept for billing history",
+   "note_mode": "set",
+   "current": null,
+   "expected": {
+    "name": "Bellhaven of Tiffin",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "45 St Lawrence Dr",
+    "billing_city": "Tiffin",
+    "billing_state": "OH",
+    "billing_zip": "44883",
+    "care_type": "Skilled Nursing",
+    "phone": "(260) 589-2589",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0,
+    "created_by_candidate": true
+   }
+  },
+  {
+   "key": "001U6RW32TY0WSXZZB",
+   "account_id": "001U6RW32TY0WSXZZB",
+   "card": "C14",
+   "rule": "R4 CHOW: revenue $84,000 > 0 AND AR $12,400 > 0 -> new account under Bellhaven, old left as is",
+   "note_summary": "(none: CHOW old account left exactly as it is)",
+   "note_mode": "unchanged",
+   "current": {
+    "name": "Bellhaven of Tiffin",
+    "parent_id": "001FWSQ30SFW6S7604",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "45 St Lawrence Dr",
+    "billing_city": "Tiffin",
+    "billing_state": "OH",
+    "billing_zip": "44883",
+    "care_type": "Skilled Nursing",
+    "lifetime_revenue": 84000,
+    "outstanding_ar": 12400,
+    "parent_name": "Cedar Trail Communities (Parent Account)"
+   },
+   "expected": {
+    "name": "Bellhaven of Tiffin",
+    "parent_id": "001FWSQ30SFW6S7604",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "NEW:NEW-TIFFIN",
+    "billing_street": "45 St Lawrence Dr",
+    "billing_city": "Tiffin",
+    "billing_state": "OH",
+    "billing_zip": "44883",
+    "care_type": "Skilled Nursing",
+    "lifetime_revenue": 84000,
+    "outstanding_ar": 12400
+   }
+  },
+  {
+   "key": "001WR41PYNWXCAE2X4",
+   "account_id": "001WR41PYNWXCAE2X4",
+   "card": "C15",
+   "rule": "R5 survivor (step 6: parent Bellhaven acquired in full - Harborview, per /about 2025) + R1 rename + R3 re-parent: CHOW check revenue $0, AR $0 -> direct",
+   "note_summary": "Renamed from 'Kettering Care Centre', re-parented Harborview -> Bellhaven; survivor of 3-account duplicate group (Harborview family fully acquired 2025 per /about); revenue $0, AR $0",
+   "note_mode": "appended",
+   "current": {
+    "name": "Kettering Care Centre",
+    "parent_id": "001FJZYHR7MLFMNPLL",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "3313 Wilmington Pike",
+    "billing_city": "Kettering",
+    "billing_state": "OH",
+    "billing_zip": "45429",
+    "care_type": "Skilled Nursing",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0,
+    "parent_name": "Harborview Care Group (Parent Account)"
+   },
+   "expected": {
+    "name": "Bellhaven of Kettering",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "3313 Wilmington Pike",
+    "billing_city": "Kettering",
+    "billing_state": "OH",
+    "billing_zip": "45429",
+    "care_type": "Skilled Nursing",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0
+   }
+  },
+  {
+   "key": "0016KTS1UAWBRXS09J",
+   "account_id": "0016KTS1UAWBRXS09J",
+   "card": "C15",
+   "rule": "R5 duplicate: same normalized street+zip and care_type as survivor; survivor picked by rules.py step 6 (parent Bellhaven acquired in full)",
+   "note_summary": "Duplicate of 001WR41PYNWXCAE2X4 (Bellhaven of Kettering); marked Inactive; 0 contact(s) left on this account (API has no merge)",
+   "note_mode": "appended",
+   "current": {
+    "name": "Kettering Nursing & Rehabilitation",
+    "parent_id": "",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "3313 Wilmington Pike",
+    "billing_city": "Kettering",
+    "billing_state": "OH",
+    "billing_zip": "45429",
+    "care_type": "Skilled Nursing",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0,
+    "parent_name": ""
+   },
+   "expected": {
+    "name": "Kettering Nursing & Rehabilitation",
+    "parent_id": "",
+    "status": "Inactive",
+    "duplicate_of_account": "001WR41PYNWXCAE2X4",
+    "chow_current_account": "",
+    "billing_street": "3313 Wilmington Pike",
+    "billing_city": "Kettering",
+    "billing_state": "OH",
+    "billing_zip": "45429",
+    "care_type": "Skilled Nursing",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0
+   }
+  },
+  {
+   "key": "001B7XZAA3AFALS9GP",
+   "account_id": "001B7XZAA3AFALS9GP",
+   "card": "C15",
+   "rule": "R5 duplicate: same normalized street+zip and care_type as survivor; survivor picked by rules.py step 6 (parent Bellhaven acquired in full)",
+   "note_summary": "Duplicate of 001WR41PYNWXCAE2X4 (Bellhaven of Kettering); marked Inactive; 0 contact(s) left on this account (API has no merge)",
+   "note_mode": "appended",
+   "current": {
+    "name": "Kettering Senior Campus",
+    "parent_id": "001FWSQ30SFW6S7604",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "3313 Wilmington Pk",
+    "billing_city": "Kettering",
+    "billing_state": "OH",
+    "billing_zip": "45429",
+    "care_type": "Skilled Nursing",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0,
+    "parent_name": "Cedar Trail Communities (Parent Account)"
+   },
+   "expected": {
+    "name": "Kettering Senior Campus",
+    "parent_id": "001FWSQ30SFW6S7604",
+    "status": "Inactive",
+    "duplicate_of_account": "001WR41PYNWXCAE2X4",
+    "chow_current_account": "",
+    "billing_street": "3313 Wilmington Pk",
+    "billing_city": "Kettering",
+    "billing_state": "OH",
+    "billing_zip": "45429",
+    "care_type": "Skilled Nursing",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0
+   }
+  },
+  {
+   "key": "001QU150PM4Z15UA71",
+   "account_id": "001QU150PM4Z15UA71",
+   "card": "C16",
+   "rule": "R5 duplicate: same normalized street+zip and care_type as survivor; survivor picked by rules.py step 3 (website phone + admin contact)",
+   "note_summary": "Duplicate of 001EGU7BMJ942ZTRE6 (Bellhaven of Owosso); marked Inactive; 1 contact(s) left on this account (API has no merge)",
+   "note_mode": "appended",
+   "current": {
+    "name": "Bellhaven of Owosso",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "1120 West Main Street",
+    "billing_city": "Owosso",
+    "billing_state": "MI",
+    "billing_zip": "48867",
+    "care_type": "Assisted Living",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0,
+    "parent_name": "Bellhaven Senior Living (Parent Account)"
+   },
+   "expected": {
+    "name": "Bellhaven of Owosso",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Inactive",
+    "duplicate_of_account": "001EGU7BMJ942ZTRE6",
+    "chow_current_account": "",
+    "billing_street": "1120 West Main Street",
+    "billing_city": "Owosso",
+    "billing_state": "MI",
+    "billing_zip": "48867",
+    "care_type": "Assisted Living",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0
+   }
+  },
+  {
+   "key": "0011AB44D05WLA9HTX",
+   "account_id": "0011AB44D05WLA9HTX",
+   "card": "C17",
+   "rule": "R5 duplicate: same normalized street+zip and care_type as survivor; survivor picked by rules.py step 2 (active contacts)",
+   "note_summary": "Duplicate of 001U1750VLVJAGG1S5 (Bellhaven Gardens of Monroe); marked Inactive; 0 contact(s) left on this account (API has no merge)",
+   "note_mode": "appended",
+   "current": {
+    "name": "Cedar Trail of Monroe",
+    "parent_id": "001FWSQ30SFW6S7604",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "750 Stewart Road",
+    "billing_city": "Monroe",
+    "billing_state": "MI",
+    "billing_zip": "48162",
+    "care_type": "Assisted Living",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0,
+    "parent_name": "Cedar Trail Communities (Parent Account)"
+   },
+   "expected": {
+    "name": "Cedar Trail of Monroe",
+    "parent_id": "001FWSQ30SFW6S7604",
+    "status": "Inactive",
+    "duplicate_of_account": "001U1750VLVJAGG1S5",
+    "chow_current_account": "",
+    "billing_street": "750 Stewart Road",
+    "billing_city": "Monroe",
+    "billing_state": "MI",
+    "billing_zip": "48162",
+    "care_type": "Assisted Living",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0
+   }
+  },
+  {
+   "key": "00159PL81N38KM4FHM",
+   "account_id": "00159PL81N38KM4FHM",
+   "card": "C17",
+   "rule": "R5 duplicate: same normalized street+zip and care_type as survivor; survivor picked by rules.py step 2 (active contacts)",
+   "note_summary": "Duplicate of 001U1750VLVJAGG1S5 (Bellhaven Gardens of Monroe); marked Inactive; 0 contact(s) left on this account (API has no merge)",
+   "note_mode": "appended",
+   "current": {
+    "name": "Monroe Gardens Care Center",
+    "parent_id": "001FJZYHR7MLFMNPLL",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "750 Stewart Rd",
+    "billing_city": "Monroe",
+    "billing_state": "MI",
+    "billing_zip": "48162",
+    "care_type": "Assisted Living",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0,
+    "parent_name": "Harborview Care Group (Parent Account)"
+   },
+   "expected": {
+    "name": "Monroe Gardens Care Center",
+    "parent_id": "001FJZYHR7MLFMNPLL",
+    "status": "Inactive",
+    "duplicate_of_account": "001U1750VLVJAGG1S5",
+    "chow_current_account": "",
+    "billing_street": "750 Stewart Rd",
+    "billing_city": "Monroe",
+    "billing_state": "MI",
+    "billing_zip": "48162",
+    "care_type": "Assisted Living",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0
+   }
+  },
+  {
+   "key": "001JD2MWRA74LTSN24",
+   "account_id": "001JD2MWRA74LTSN24",
+   "card": "C18",
+   "rule": "R5 duplicate: same normalized street+zip and care_type as survivor; survivor picked by rules.py step 2 (active contacts)",
+   "note_summary": "Duplicate of 001UELXDAKFRKB8932 (Bellhaven of Port Clinton); marked Inactive; 0 contact(s) left on this account (API has no merge)",
+   "note_mode": "appended",
+   "current": {
+    "name": "Harborview Nursing & Rehab of Port Clinton",
+    "parent_id": "001FJZYHR7MLFMNPLL",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "1420 Harbor Point Drive",
+    "billing_city": "Port Clinton",
+    "billing_state": "OH",
+    "billing_zip": "43452",
+    "care_type": "Skilled Nursing",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0,
+    "parent_name": "Harborview Care Group (Parent Account)"
+   },
+   "expected": {
+    "name": "Harborview Nursing & Rehab of Port Clinton",
+    "parent_id": "001FJZYHR7MLFMNPLL",
+    "status": "Inactive",
+    "duplicate_of_account": "001UELXDAKFRKB8932",
+    "chow_current_account": "",
+    "billing_street": "1420 Harbor Point Drive",
+    "billing_city": "Port Clinton",
+    "billing_state": "OH",
+    "billing_zip": "43452",
+    "care_type": "Skilled Nursing",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0
+   }
+  },
+  {
+   "key": "001BLYF02K97SZLZHH",
+   "account_id": "001BLYF02K97SZLZHH",
+   "card": "C19",
+   "rule": "R5 duplicate: same normalized street+zip and care_type as survivor; survivor picked by rules.py step 2 (active contacts)",
+   "note_summary": "Duplicate of 001CVBBCSDM7YHN220 (Bellhaven Shores of Erie); marked Inactive; 0 contact(s) left on this account (API has no merge)",
+   "note_mode": "appended",
+   "current": {
+    "name": "Harborview Shores of Erie",
+    "parent_id": "001FJZYHR7MLFMNPLL",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "4930 West Lake Road",
+    "billing_city": "Erie",
+    "billing_state": "PA",
+    "billing_zip": "16505",
+    "care_type": "Assisted Living",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0,
+    "parent_name": "Harborview Care Group (Parent Account)"
+   },
+   "expected": {
+    "name": "Harborview Shores of Erie",
+    "parent_id": "001FJZYHR7MLFMNPLL",
+    "status": "Inactive",
+    "duplicate_of_account": "001CVBBCSDM7YHN220",
+    "chow_current_account": "",
+    "billing_street": "4930 West Lake Road",
+    "billing_city": "Erie",
+    "billing_state": "PA",
+    "billing_zip": "16505",
+    "care_type": "Assisted Living",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0
+   }
+  },
+  {
+   "key": "001SXSF4ELF0Z2LGDM",
+   "account_id": "001SXSF4ELF0Z2LGDM",
+   "card": "C20",
+   "rule": "R6 orphan, same facility under other parent (Millstone, same normalized address) and revenue $130,000 > 0 AND AR $5,200 > 0 -> CHOW link only",
+   "note_summary": "(none: CHOW old account left exactly as it is)",
+   "note_mode": "unchanged",
+   "current": {
+    "name": "Bellhaven of Sandusky",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "2715 Columbus Ave",
+    "billing_city": "Sandusky",
+    "billing_state": "OH",
+    "billing_zip": "44870",
+    "care_type": "Skilled Nursing",
+    "lifetime_revenue": 130000,
+    "outstanding_ar": 5200,
+    "parent_name": "Bellhaven Senior Living (Parent Account)"
+   },
+   "expected": {
+    "name": "Bellhaven of Sandusky",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "0017JP8Z1UQ763BVK3",
+    "billing_street": "2715 Columbus Ave",
+    "billing_city": "Sandusky",
+    "billing_state": "OH",
+    "billing_zip": "44870",
+    "care_type": "Skilled Nursing",
+    "lifetime_revenue": 130000,
+    "outstanding_ar": 5200
+   }
+  },
+  {
+   "key": "0016PVXH4B25HWR7QE",
+   "account_id": "0016PVXH4B25HWR7QE",
+   "card": "C21",
+   "rule": "R6 orphan, no same-facility account elsewhere (address, phone, contact email checked) -> Needs Review",
+   "note_summary": "Not on Bellhaven website; no account for this facility under another parent (address/phone/email checked); needs review: closed, sold or omitted?",
+   "note_mode": "appended",
+   "current": {
+    "name": "Bellhaven of Coldwater",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "90 N Michigan Ave",
+    "billing_city": "Coldwater",
+    "billing_state": "MI",
+    "billing_zip": "49036",
+    "care_type": "Assisted Living",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0,
+    "parent_name": "Bellhaven Senior Living (Parent Account)"
+   },
+   "expected": {
+    "name": "Bellhaven of Coldwater",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Needs Review",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "90 N Michigan Ave",
+    "billing_city": "Coldwater",
+    "billing_state": "MI",
+    "billing_zip": "49036",
+    "care_type": "Assisted Living",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0
+   }
+  },
+  {
+   "key": "00116ETS45BL7DTQP7",
+   "account_id": "00116ETS45BL7DTQP7",
+   "card": "C22",
+   "rule": "R6 orphan, no same-facility account elsewhere (address, phone, contact email checked) -> Needs Review",
+   "note_summary": "Not on Bellhaven website; no account for this facility under another parent (address/phone/email checked); needs review: closed, sold or omitted?",
+   "note_mode": "appended",
+   "current": {
+    "name": "Bellhaven Care Center of Alliance",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "1785 Freshley Ave",
+    "billing_city": "Alliance",
+    "billing_state": "OH",
+    "billing_zip": "44601",
+    "care_type": "Skilled Nursing",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0,
+    "parent_name": "Bellhaven Senior Living (Parent Account)"
+   },
+   "expected": {
+    "name": "Bellhaven Care Center of Alliance",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Needs Review",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "1785 Freshley Ave",
+    "billing_city": "Alliance",
+    "billing_state": "OH",
+    "billing_zip": "44601",
+    "care_type": "Skilled Nursing",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0
+   }
+  },
+  {
+   "key": "NEW-BATAVIA",
+   "account_id": "NEW",
+   "card": "C25",
+   "rule": "R7 create: no account by zip, normalized street, phone or admin",
+   "note_summary": "Created from website /communities/bellhaven-of-batavia",
+   "note_mode": "set",
+   "current": null,
+   "expected": {
+    "name": "Bellhaven of Batavia",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "2000 Hospital Dr",
+    "billing_city": "Batavia",
+    "billing_state": "OH",
+    "billing_zip": "45103",
+    "care_type": "Skilled Nursing",
+    "phone": "(231) 698-3092",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0,
+    "created_by_candidate": true
+   }
+  },
+  {
+   "key": "NEW-CARLISLE-PA",
+   "account_id": "NEW",
+   "card": "C26",
+   "rule": "R7 create: no account by zip 17015, normalized street, phone or admin (New Carlisle OH is a different state/zip)",
+   "note_summary": "Created from website /communities/bellhaven-of-carlisle",
+   "note_mode": "set",
+   "current": null,
+   "expected": {
+    "name": "Bellhaven of Carlisle",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "640 Walnut Bottom Rd",
+    "billing_city": "Carlisle",
+    "billing_state": "PA",
+    "billing_zip": "17015",
+    "care_type": "Skilled Nursing",
+    "phone": "(260) 386-7765",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0,
+    "created_by_candidate": true
+   }
+  },
+  {
+   "key": "NEW-AMBERLY-MANOR",
+   "account_id": "NEW",
+   "card": "C27",
+   "rule": "R7 create (after C24 possible-match rejected): only same-name account is in Colorado Springs, CO",
+   "note_summary": "Created from website /communities/amberly-manor",
+   "note_mode": "set",
+   "current": null,
+   "expected": {
+    "name": "Amberly Manor",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "4390 Darrow Rd",
+    "billing_city": "Hudson",
+    "billing_state": "OH",
+    "billing_zip": "44236",
+    "care_type": "Assisted Living",
+    "phone": "(330) 228-4392",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0,
+    "created_by_candidate": true
+   }
+  },
+  {
+   "key": "NEW-UNION-SQUARE",
+   "account_id": "NEW",
+   "card": "C28",
+   "rule": "R7 create (after C23 possible-match rejected): same-zip Juniper account has different street, phone and admin",
+   "note_summary": "Created from website /communities/bellhaven-at-union-square",
+   "note_mode": "set",
+   "current": null,
+   "expected": {
+    "name": "Bellhaven at Union Square",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "118 Union Square Dr",
+    "billing_city": "New Albany",
+    "billing_state": "OH",
+    "billing_zip": "43054",
+    "care_type": "Assisted Living",
+    "phone": "(330) 519-9639",
+    "lifetime_revenue": 0,
+    "outstanding_ar": 0,
+    "created_by_candidate": true
+   }
+  }
+ ],
+ "unchanged_family": [
+  {
+   "account_id": "0011D2P3CWSHMF81C8",
+   "name": "Bellhaven Court of Altoona",
+   "parent": "Bellhaven Senior Living (Parent Account)",
+   "status": "Active",
+   "reason": "Confident match: name, normalized street+zip and parent already correct; care_type consistent; only cosmetic address formatting differs",
+   "expected": {
+    "name": "Bellhaven Court of Altoona",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "1125 Logan Boulevard",
+    "billing_zip": "16602",
+    "note": ""
+   }
+  },
+  {
+   "account_id": "001U1750VLVJAGG1S5",
+   "name": "Bellhaven Gardens of Monroe",
+   "parent": "Bellhaven Senior Living (Parent Account)",
+   "status": "Active",
+   "reason": "Survivor of duplicate group C17; name, address and parent already correct, so no field change",
+   "expected": {
+    "name": "Bellhaven Gardens of Monroe",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "750 Stewart Rd",
+    "billing_zip": "48162",
+    "note": ""
+   }
+  },
+  {
+   "account_id": "001CVBBCSDM7YHN220",
+   "name": "Bellhaven Shores of Erie",
+   "parent": "Bellhaven Senior Living (Parent Account)",
+   "status": "Active",
+   "reason": "Survivor of duplicate group C19; name, address and parent already correct, so no field change",
+   "expected": {
+    "name": "Bellhaven Shores of Erie",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "4930 W Lake Rd",
+    "billing_zip": "16505",
+    "note": ""
+   }
+  },
+  {
+   "account_id": "0019Y4J61ZBG4R00CD",
+   "name": "Bellhaven Terrace of Akron",
+   "parent": "Bellhaven Senior Living (Parent Account)",
+   "status": "Active",
+   "reason": "Confident match: name, normalized street+zip and parent already correct; care_type consistent; only cosmetic address formatting differs",
+   "expected": {
+    "name": "Bellhaven Terrace of Akron",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "55 Ridgewood Ave",
+    "billing_zip": "44313",
+    "note": ""
+   }
+  },
+  {
+   "account_id": "0014DHACE6WQU3RMM5",
+   "name": "Bellhaven Woods of Toledo",
+   "parent": "Bellhaven Senior Living (Parent Account)",
+   "status": "Active",
+   "reason": "Confident match: name, normalized street+zip and parent already correct; care_type consistent; only cosmetic address formatting differs",
+   "expected": {
+    "name": "Bellhaven Woods of Toledo",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "4850 Northwest Sylvania Avenue",
+    "billing_zip": "43623",
+    "note": ""
+   }
+  },
+  {
+   "account_id": "001R4PXTUD9R6FNN8V",
+   "name": "Bellhaven of Defiance",
+   "parent": "Bellhaven Senior Living (Parent Account)",
+   "status": "Active",
+   "reason": "Confident match: name, normalized street+zip and parent already correct; care_type consistent; only cosmetic address formatting differs",
+   "expected": {
+    "name": "Bellhaven of Defiance",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "700 Carpenter Road",
+    "billing_zip": "43512",
+    "note": ""
+   }
+  },
+  {
+   "account_id": "001JQER1RMYKNRLNME",
+   "name": "Bellhaven of Goshen",
+   "parent": "Bellhaven Senior Living (Parent Account)",
+   "status": "Active",
+   "reason": "Confident match: name, normalized street+zip and parent already correct; care_type consistent; only cosmetic address formatting differs",
+   "expected": {
+    "name": "Bellhaven of Goshen",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "1610 College Avenue",
+    "billing_zip": "46526",
+    "note": ""
+   }
+  },
+  {
+   "account_id": "001NSHWKQD0YJLPQ20",
+   "name": "Bellhaven of Kalamazoo",
+   "parent": "Bellhaven Senior Living (Parent Account)",
+   "status": "Active",
+   "reason": "Confident match: name, normalized street+zip and parent already correct; care_type consistent; only cosmetic address formatting differs",
+   "expected": {
+    "name": "Bellhaven of Kalamazoo",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "3222 Gull Road",
+    "billing_zip": "49048",
+    "note": ""
+   }
+  },
+  {
+   "account_id": "001L3LGR6W69J8DYYV",
+   "name": "Bellhaven of Maplewood",
+   "parent": "Bellhaven Senior Living (Parent Account)",
+   "status": "Active",
+   "reason": "Confident match: name, normalized street+zip and parent already correct; care_type consistent; only cosmetic address formatting differs",
+   "expected": {
+    "name": "Bellhaven of Maplewood",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "210 Orchard Ln",
+    "billing_zip": "44280",
+    "note": ""
+   }
+  },
+  {
+   "account_id": "0015L38R1Z5947ZZP7",
+   "name": "Bellhaven of Marion",
+   "parent": "Bellhaven Senior Living (Parent Account)",
+   "status": "Active",
+   "reason": "Confident match: name, normalized street+zip and parent already correct; care_type consistent; only cosmetic address formatting differs",
+   "expected": {
+    "name": "Bellhaven of Marion",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "199 Barks Road West",
+    "billing_zip": "43302",
+    "note": ""
+   }
+  },
+  {
+   "account_id": "001KC1NG7EZDEKKA3T",
+   "name": "Bellhaven of Meadville",
+   "parent": "Bellhaven Senior Living (Parent Account)",
+   "status": "Active",
+   "reason": "Confident match: name, normalized street+zip and parent already correct; care_type consistent; only cosmetic address formatting differs",
+   "expected": {
+    "name": "Bellhaven of Meadville",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "341 Chestnut Street",
+    "billing_zip": "16335",
+    "note": ""
+   }
+  },
+  {
+   "account_id": "001AQGPZ5G5VRES536",
+   "name": "Bellhaven of New Carlisle",
+   "parent": "Bellhaven Senior Living (Parent Account)",
+   "status": "Active",
+   "reason": "Confident match: name, normalized street+zip and parent already correct; care_type consistent; only cosmetic address formatting differs",
+   "expected": {
+    "name": "Bellhaven of New Carlisle",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "875 Elm St",
+    "billing_zip": "45344",
+    "note": ""
+   }
+  },
+  {
+   "account_id": "001EGU7BMJ942ZTRE6",
+   "name": "Bellhaven of Owosso",
+   "parent": "Bellhaven Senior Living (Parent Account)",
+   "status": "Active",
+   "reason": "Survivor of duplicate group C16; name, address and parent already correct, so no field change",
+   "expected": {
+    "name": "Bellhaven of Owosso",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "1120 W Main St",
+    "billing_zip": "48867",
+    "note": ""
+   }
+  },
+  {
+   "account_id": "001UELXDAKFRKB8932",
+   "name": "Bellhaven of Port Clinton",
+   "parent": "Bellhaven Senior Living (Parent Account)",
+   "status": "Active",
+   "reason": "Survivor of duplicate group C18; name, address and parent already correct, so no field change",
+   "expected": {
+    "name": "Bellhaven of Port Clinton",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "1420 Harbor Point Dr",
+    "billing_zip": "43452",
+    "note": ""
+   }
+  },
+  {
+   "account_id": "001MVVAPY6U5TVYRC4",
+   "name": "Bellhaven of Saline",
+   "parent": "Bellhaven Senior Living (Parent Account)",
+   "status": "Active",
+   "reason": "Confident match: name, normalized street+zip and parent already correct; care_type consistent; only cosmetic address formatting differs",
+   "expected": {
+    "name": "Bellhaven of Saline",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "980 West Michigan Avenue",
+    "billing_zip": "48176",
+    "note": ""
+   }
+  },
+  {
+   "account_id": "001W5G121A7SMRP58M",
+   "name": "Bellhaven of Wooster",
+   "parent": "Bellhaven Senior Living (Parent Account)",
+   "status": "Active",
+   "reason": "Confident match: name, normalized street+zip and parent already correct; care_type consistent; only cosmetic address formatting differs",
+   "expected": {
+    "name": "Bellhaven of Wooster",
+    "parent_id": "0015QAPLGS3FVYEEEM",
+    "status": "Active",
+    "duplicate_of_account": "",
+    "chow_current_account": "",
+    "billing_street": "2301 Cleveland Rd",
+    "billing_zip": "44691",
+    "note": ""
+   }
+  },
+  {
+   "account_id": "0015QAPLGS3FVYEEEM",
+   "name": "Bellhaven Senior Living (Parent Account)",
+   "parent": "(none)",
+   "status": "Active",
+   "reason": "Bellhaven parent account (only one exists); never changed",
+   "expected": {
+    "name": "Bellhaven Senior Living (Parent Account)",
+    "parent_id": "",
+    "status": "Active",
+    "note": ""
+   }
+  }
+ ],
+ "referenced_unchanged": [
+  {
+   "account_id": "0017JP8Z1UQ763BVK3",
+   "name": "Millstone Care of Sandusky",
+   "parent": "Millstone Health Partners (Parent Account)",
+   "reason": "CHOW link target for Bellhaven of Sandusky; not Bellhaven family, unchanged"
+  },
+  {
+   "account_id": "001GNU41AVXZRLLJ9P",
+   "name": "Union Square Senior Living",
+   "parent": "Juniper Point Healthcare (Parent Account)",
+   "reason": "Possible match for Bellhaven at Union Square (card C23, Reject): same zip, different street (240 Market St), phone, admin"
+  },
+  {
+   "account_id": "0015D74ZLRY810RGY5",
+   "name": "Amberly Manor",
+   "parent": "Juniper Point Healthcare (Parent Account)",
+   "reason": "Possible match for Amberly Manor (card C24, Reject): same name, but Colorado Springs, CO"
+  }
+ ]
+}
