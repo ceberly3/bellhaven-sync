@@ -25,17 +25,18 @@ python -m venv .venv
 .venv\Scripts\python pipeline.py --snapshot before
 .venv\Scripts\python app.py                    # review app at http://127.0.0.1:5000
 .venv\Scripts\python pipeline.py --snapshot after
+.venv\Scripts\python pipeline.py --verify-after  # after the review (read-only): live CRM vs today's before snapshot vs answer_key.json
 .venv\Scripts\python pipeline.py --check       # re-run check: "PASS - 0 new proposals" (exit 1 if anything is open)
 .venv\Scripts\python -m pytest -q              # offline tests (fake CRM, frozen fixtures)
 ```
 
-**GitHub Actions** (`.github/workflows/daily-sync.yml`) runs the tests and the read-only dry run every day at 11:00 UTC, then commits `out/` and `data/`. It needs the repo secret `CRM_TOKEN`. It does not run `--verify-key`, because that gate stops matching once changes are approved. The Action never writes to the CRM. Decisions are made in the review app, and you commit `decisions.json` afterwards.
+**GitHub Actions** (`.github/workflows/daily-sync.yml`) runs the tests and the read-only dry run every day at 11:00 UTC, then commits `out/` and `data/`. It needs the repo secret `CRM_TOKEN`. It does not run `--verify-key` or `--verify-after`: both are one-time checks around the review. The Action never writes to the CRM. Decisions are made in the review app, and you commit `decisions.json` afterwards.
 
 ## Demo script (5 steps)
 1. `pipeline.py --verify-key` → `VERIFY-KEY: PASS 28/28`
 2. Take the before snapshot (`--snapshot before`, or the button in the app). Approve stays disabled until it exists.
 3. Review in the app. Approve 26 cards and Reject the 2 possible matches (Union Square, Amberly Manor), whose create cards then appear.
-4. Take the after snapshot, then run `pipeline.py --check` → `RE-RUN CHECK: PASS - 0 new proposals`.
+4. Take the after snapshot, then run `pipeline.py --verify-after` → `VERIFY-AFTER: PASS` and `pipeline.py --check` → `RE-RUN CHECK: PASS - 0 new proposals`.
 5. Live change in `rules.py`, for example add a street abbreviation, change `NAME_FALLBACK_MIN_SCORE`, or flip an `ACQUISITIONS` entry. Then re-run the dry run, or `pytest`, to show the effect.
 
 ## Source of truth per field
@@ -87,6 +88,15 @@ python -m venv .venv
 | orphan_duplicate | `PATCH /accounts/{id}` `{duplicate_of_account, status: Inactive}` plus a note |
 | possible_match | No write. Approve records "same facility", and the next build makes the normal fix card. |
 | create | `GET /accounts` reuse check → `POST /accounts` |
+
+## After the review: `--verify-after`
+Read-only. It compares the live CRM to today's before snapshot and `answer_key.json`, and prints PASS or FAIL with details:
+1. Every account in the key has its expected final values. New accounts are found by normalized address under the expected parent.
+2. Any account that changed since the before snapshot but isn't in the key, any field the key doesn't expect, and any new account not in the key is flagged **UNEXPECTED**.
+3. `lifetime_revenue` and `outstanding_ar` are unchanged on every account.
+4. The CHOW old accounts (Marietta, Tiffin, Sandusky) differ from the before snapshot in `chow_current_account` only.
+
+`updated_at` is ignored, because the API changes it on every write.
 
 ## Re-run safety
 - **Already applied?** Cards are built from the CRM's current state, so an applied change produces no card. Notes are ignored, so a dated note never brings a card back.

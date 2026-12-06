@@ -223,3 +223,54 @@ def test_read_only_client_cannot_write():
         client.update_account("001X", {"name": "x"})
     with pytest.raises(PermissionError):
         client.create_account({"name": "x"})
+
+
+# ---- --verify-after (read-only after-review check) --------------------------------
+def reviewed_crm(data, tmp_path):
+    """Full review against the fake CRM; returns (crm, before snapshot path)."""
+    website, accounts, contacts = data
+    before = tmp_path / "before_test.json"
+    before.write_text(json.dumps({"taken_at": "test", "accounts": accounts, "contacts": contacts}), encoding="utf-8")
+    crm = FakeCRM(accounts, contacts)
+    review_everything(website, crm, empty_decisions())
+    return crm, before
+
+
+KEY = Path(__file__).parent.parent / "answer_key.json"
+
+
+def test_verify_after_passes_after_full_review(data, tmp_path, capsys):
+    crm, before = reviewed_crm(data, tmp_path)
+    writes = len(crm.calls)
+    assert pipeline.verify_after(KEY, before, crm) == 0
+    out = capsys.readouterr().out
+    assert "VERIFY-AFTER: PASS" in out and "FAIL" not in out.replace("VERIFY-AFTER: PASS", "")
+    assert len(crm.calls) == writes                                   # the check itself writes nothing
+
+
+def test_verify_after_flags_each_kind_of_problem(data, tmp_path, capsys):
+    crm, before = reviewed_crm(data, tmp_path)
+    crm.accounts["00191H7JR16471SZ34"]["name"] = "Wrong name"                  # 1: key account has the wrong value
+    crm.accounts["0011D2P3CWSHMF81C8"]["status"] = "Inactive"                  # 2: account outside the key changed
+    crm.accounts["0017JP8Z1UQ763BVK3"]["outstanding_ar"] = 999                 # 3: billing changed (Millstone)
+    crm.accounts["001A34WFSUYHCRBLFT"]["name"] = "Renamed CHOW old account"    # 4: CHOW old account touched
+    crm.create_account({"name": "Stray", "parent_id": "0015QAPLGS3FVYEEEM",    # 2: new account not in the key
+                        "billing_street": "1 Nowhere Rd", "billing_zip": "00000"})
+    assert pipeline.verify_after(KEY, before, crm) == 1
+    out = capsys.readouterr().out
+    assert "VERIFY-AFTER: FAIL" in out
+    assert "C01" in out and "Wrong name" in out
+    assert "UNEXPECTED: Bellhaven Court of Altoona (0011D2P3CWSHMF81C8) changed ['status']" in out
+    assert "UNEXPECTED: new account Stray" in out
+    assert "Millstone Care of Sandusky (0017JP8Z1UQ763BVK3) outstanding_ar" in out and "now 999" in out
+    assert "(001A34WFSUYHCRBLFT) changed ['chow_current_account', 'name']" in out
+
+
+def test_verify_after_flags_missing_new_account_and_missing_snapshot(data, tmp_path, capsys):
+    crm, before = reviewed_crm(data, tmp_path)
+    new_batavia = next(aid for aid, a in crm.accounts.items() if aid.startswith("001FAKE") and "Batavia" in a["name"])
+    del crm.accounts[new_batavia]
+    assert pipeline.verify_after(KEY, before, crm) == 1
+    assert "expected 1 new account" in capsys.readouterr().out
+    assert pipeline.verify_after(KEY, tmp_path / "nope.json", crm) == 1
+    assert "no before snapshot" in capsys.readouterr().out

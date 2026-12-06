@@ -7,6 +7,7 @@ pipeline.py - the daily, READ-ONLY run. It never writes to the CRM.
   python pipeline.py --verify-key     ONE-TIME gate before review: compare the dry run to answer_key.json card for card
                                       (not run by the daily GitHub Action: it stops matching once you approve things)
   python pipeline.py --snapshot before|after   save every account + contact to snapshots/<label>_<date>.json
+  python pipeline.py --verify-after   after the review (read-only): live CRM vs today's before snapshot vs answer_key.json
 """
 import argparse
 import json
@@ -277,12 +278,156 @@ def verify_key(key_path=ROOT / "answer_key.json", no_scrape=False):
 
 
 # --------------------------------------------------------------------------
+# --verify-after: read-only check after the review
+#   live CRM  vs  today's before snapshot  vs  answer_key.json
+# --------------------------------------------------------------------------
+IGNORE_IN_DIFF = {"updated_at"}          # the API bumps this on every write; it says nothing about our values
+
+
+def _same(field, want, have):
+    """Compare one field the way the pipeline does (blank == None, streets/zips/phones normalized)."""
+    if field == "billing_street":
+        return rules.normalize_street(want) == rules.normalize_street(have)
+    if field == "billing_zip":
+        return rules.normalize_zip(want) == rules.normalize_zip(have)
+    if field == "phone":
+        return rules.normalize_phone(want) == rules.normalize_phone(have)
+    return (want if want not in (None, "") else "") == (have if have not in (None, "") else "")
+
+
+def changed_fields(before, after):
+    return sorted(f for f in set(before) | set(after)
+                  if f not in IGNORE_IN_DIFF and not _same(f, before.get(f), after.get(f)))
+
+
+def check_after(key, before_accounts, after_accounts):
+    """The four after-review checks. Pure function (no I/O) so tests can call it.
+    Returns (problems, lines): problems is empty on PASS."""
+    before = {a["account_id"]: a for a in before_accounts}
+    after = {a["account_id"]: a for a in after_accounts}
+    created = {aid: a for aid, a in after.items() if aid not in before}
+    problems, lines = [], []
+
+    def problem(section, text):
+        problems.append(f"{section}: {text}")
+        lines.append(f"  FAIL  {text}")
+
+    # 1. Every key row has its expected final values ----------------------------------
+    lines.append("1. Every account in the answer key has its expected final values")
+    new_ids = {}                                                      # key "NEW-MARIETTA" -> real account id
+    for r in [r for r in key["changes"] if r["account_id"] == "NEW"]:
+        e = r["expected"]
+        found = [aid for aid, a in created.items() if a.get("parent_id") == e["parent_id"]
+                 and rules.normalize_street(a.get("billing_street")) == rules.normalize_street(e["billing_street"])
+                 and rules.normalize_zip(a.get("billing_zip")) == rules.normalize_zip(e["billing_zip"])]
+        if len(found) == 1:
+            new_ids[r["key"]] = found[0]
+        else:
+            problem("1", f"{r['card']} {r['key']}: expected 1 new account at '{e['billing_street']}' {e['billing_zip']} "
+                         f"under {e['parent_id']}, found {len(found)} {found}")
+    for r in key["changes"]:
+        aid = new_ids.get(r["key"]) if r["account_id"] == "NEW" else r["account_id"]
+        if not aid:
+            continue                                                  # already reported above
+        if aid not in after:
+            problem("1", f"{r['card']} {aid}: account missing from the CRM")
+            continue
+        a = after[aid]
+        label = f"{r['card']} {a.get('name')} ({aid})"
+        diffs = []
+        for f, want in r["expected"].items():
+            if f == "created_by_candidate":                           # set by the API, not by us
+                continue
+            if isinstance(want, str) and want.startswith("NEW:"):
+                want = new_ids.get(want[4:], want)
+            if not _same(f, want, a.get(f)):
+                diffs.append(f"{f}: expected {want!r}, CRM has {a.get(f)!r}")
+        note_before = (before.get(aid) or {}).get("note") or ""
+        note_now = a.get("note") or ""
+        if r["note_mode"] == "unchanged" and note_now != note_before:
+            diffs.append("note: expected unchanged, but it changed")
+        if r["note_mode"] in ("appended", "set") and rules.NOTE_TAG not in note_now:
+            diffs.append(f"note: expected a dated [{rules.NOTE_TAG}] line, none found")
+        if r["note_mode"] == "appended" and note_before and not note_now.startswith(note_before):
+            diffs.append("note: the original note was not kept at the start")
+        if diffs:
+            problem("1", label + "".join(f"\n          - {d}" for d in diffs))
+        else:
+            lines.append(f"  OK    {label}")
+
+    # 2. Nothing changed that the key doesn't expect --------------------------------------
+    lines.append("\n2. No UNEXPECTED changes (accounts or fields outside the key)")
+    key_rows = {r["account_id"]: r for r in key["changes"] if r["account_id"] != "NEW"}
+    n2 = len(problems)
+    for aid, b in before.items():
+        if aid not in after:
+            problem("2", f"UNEXPECTED: {b['name']} ({aid}) is missing from the CRM (nothing should ever be deleted)")
+            continue
+        diff = changed_fields(b, after[aid])
+        if aid in key_rows:   # key accounts may change only fields the key lists, plus our note and the derived parent_name
+            allowed = set(key_rows[aid]["expected"]) | {"note", "parent_name"}
+            diff = [f for f in diff if f not in allowed]
+        if diff:
+            problem("2", f"UNEXPECTED: {b['name']} ({aid}) changed {diff} but the key doesn't expect it")
+    for aid, a in created.items():
+        if aid not in new_ids.values():
+            problem("2", f"UNEXPECTED: new account {a.get('name')} ({aid}) at '{a.get('billing_street')}' isn't in the key")
+    if len(problems) == n2:
+        lines.append(f"  OK    {len(before)} pre-existing accounts checked; {len(created)} new account(s), all in the key")
+
+    # 3. Billing never changes -----------------------------------------------------------
+    lines.append("\n3. lifetime_revenue and outstanding_ar unchanged on every account")
+    n3 = len(problems)
+    for aid, b in before.items():
+        for f in rules.CRM_OWNED_FIELDS:
+            if aid in after and after[aid].get(f) != b.get(f):
+                problem("3", f"{b['name']} ({aid}) {f}: before {b.get(f)!r}, now {after[aid].get(f)!r}")
+    if len(problems) == n3:
+        lines.append(f"  OK    {len(before)} accounts")
+
+    # 4. CHOW old accounts differ only in chow_current_account ---------------------------------
+    lines.append("\n4. CHOW old accounts differ from the before snapshot in chow_current_account only")
+    for r in key["changes"]:
+        if r["account_id"] == "NEW" or not r["current"]:
+            continue
+        if r["expected"].get("chow_current_account") == r["current"].get("chow_current_account"):
+            continue
+        aid = r["account_id"]
+        if aid not in after or aid not in before:
+            continue                                                  # reported in check 1 / 2
+        diff = changed_fields(before[aid], after[aid])
+        if diff == ["chow_current_account"]:
+            lines.append(f"  OK    {before[aid]['name']} ({aid}) -> {after[aid]['chow_current_account']}")
+        else:
+            problem("4", f"{before[aid]['name']} ({aid}) changed {diff or 'nothing'}; expected ['chow_current_account'] only")
+
+    return problems, lines
+
+
+def verify_after(key_path=ROOT / "answer_key.json", before_path=None, crm=None):
+    """Read-only. Compares the live CRM to today's before snapshot and the answer key."""
+    before_path = Path(before_path or snapshot_path("before"))
+    if not before_path.exists():
+        print(f"VERIFY-AFTER: FAIL - no before snapshot at {before_path} (take it with --snapshot before, before approving)")
+        return 1
+    snap = load_json(before_path, None)
+    crm = crm or CRM(allow_writes=False)                              # read-only client: cannot write
+    problems, lines = check_after(load_json(key_path, None), snap["accounts"], crm.get_accounts())
+    print(f"After-review check: live CRM vs {before_path.name} (taken {snap.get('taken_at')}) vs {Path(key_path).name}\n")
+    print("\n".join(lines))
+    print("\nVERIFY-AFTER: PASS" if not problems else f"\nVERIFY-AFTER: FAIL ({len(problems)} problem(s))")
+    return 0 if not problems else 1
+
+
+# --------------------------------------------------------------------------
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--no-scrape", action="store_true", help="reuse data/website.json")
     p.add_argument("--check", action="store_true", help="re-run check: exit 1 if any card is open")
     p.add_argument("--verify-key", action="store_true", help="one-time gate: compare dry run to answer_key.json")
     p.add_argument("--snapshot", choices=["before", "after"], help="save all accounts + contacts")
+    p.add_argument("--verify-after", action="store_true", help="after the review: live CRM vs before snapshot vs answer key")
+    p.add_argument("--before-file", help="before snapshot for --verify-after (default: today's)")
     args = p.parse_args(argv)
 
     if args.snapshot:
@@ -290,6 +435,8 @@ def main(argv=None):
         return 0
     if args.verify_key:
         return verify_key(no_scrape=args.no_scrape)
+    if args.verify_after:
+        return verify_after(before_path=args.before_file)
 
     decisions = load_decisions()
     result, accounts, _ = build(args.no_scrape, decisions=decisions)

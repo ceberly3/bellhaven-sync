@@ -10,4 +10,5 @@ Times on 2026-12-05 (MST) are approximate, taken from file and commit timestamps
 | 13:45–14:00 | CRM read (GET only) + plan | 121 accounts, 67 contacts; one Bellhaven parent; duplicates, renames, CHOW candidates, Sandusky pattern |
 | 14:00–14:19 | Review gate: answers + answer key | `answer_key.md/json` built from data and tested in memory; Kettering survivor changed to the ACQUISITIONS rule |
 | 14:19–14:30 | Build | rules, scrape, crm, match, pipeline, 39 tests, dry run, `--verify-key` PASS 28/28, review app, workflow |
-| _next_ | Review and approve in the app | Before snapshot → approve 26 / reject 2 → after snapshot → `--check` = 0 |
+| _after build_ | `--verify-after` | Read-only after-review check + 3 fake-CRM tests (42 passing) |
+| _next_ | Review and approve in the app | Before snapshot → approve 26 / reject 2 → after snapshot → `--verify-after` PASS → `--check` = 0 |
