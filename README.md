@@ -1,6 +1,6 @@
 # bellhaven-sync
 
-Keeps the CRM's Bellhaven Senior Living accounts in line with Bellhaven's public website. It runs every day, and **nothing is written to the CRM until a person clicks Approve**.
+Keeps the CRM's Bellhaven Senior Living accounts in line with Bellhaven's public website. It's built to run every day, and **nothing is written to the CRM until a person clicks Approve**.
 
 ```
 website (35 communities) ──scrape.py──▶ data/website.json ─┐
@@ -30,7 +30,7 @@ python -m venv .venv
 .venv\Scripts\python -m pytest -q              # offline tests (fake CRM, frozen fixtures)
 ```
 
-**GitHub Actions** (`.github/workflows/daily-sync.yml`) runs the tests and the read-only dry run every day at 11:00 UTC, then commits `out/` and `data/`. It needs the repo secret `CRM_TOKEN`. It does not run `--verify-key` or `--verify-after`: both are one-time checks around the review. The Action never writes to the CRM. Decisions are made in the review app, and you commit `decisions.json` afterwards.
+**GitHub Actions.** `.github/workflows/daily-sync.yml` is the schedule configuration I would use. It is not enabled on this repo: Actions is turned off and no `CRM_TOKEN` secret is set, so it has never run. When enabled, it runs the tests and the read-only dry run every day at 11:00 UTC, then commits `out/` and `data/`. It needs the repo secret `CRM_TOKEN`. It does not run `--verify-key` or `--verify-after`: both are one-time checks around the review. It never writes to the CRM. Decisions are made in the review app, and you commit `decisions.json` afterwards.
 
 ## Demo script (5 steps)
 1. `pipeline.py --verify-key` → `VERIFY-KEY: PASS 28/28`
@@ -135,7 +135,7 @@ Read-only. It compares the live CRM to today's before snapshot and `answer_key.j
 Full expected end state: [`answer_key.md`](answer_key.md) / `answer_key.json`. 25 accounts change and 6 are created; 16 family accounts stay as they are.
 
 ## How I used AI
-Claude Code wrote the code. I directed it in small, gated steps and used Claude chat as a second reviewer on each step. Before any code existed, I had it explore the website and CRM read-only and write an answer key of the expected end state, which became a pass/fail gate for the pipeline (`--verify-key`, mutation-tested so a wrong key fails). I set a hard rule of no test writes to the graded CRM, so every write path is tested against an in-memory fake CRM (`tests/fake_crm.py`). At the review gates I pushed back on things: catching the Sandusky ownership pattern, replacing a hand-picked Kettering survivor with a written rule (`ACQUISITIONS`), one card per account so approvals never go stale, and keeping notes out of change detection. To check the work, `--verify-after` compares the live CRM to a before snapshot and the answer key. It passed, revenue and AR were untouched everywhere, and the re-run showed 0 new proposals.
+Claude Code wrote the code. I directed it in small, gated steps and used Claude chat as a second reviewer on each step. Before any code existed, I had it explore the website and CRM read-only and write an answer key of the expected end state, which became a pass/fail gate for the pipeline (`--verify-key`, mutation-tested so a wrong key fails). I set a hard rule of no test writes to the graded CRM, so every write path is tested against an in-memory fake CRM (`tests/fake_crm.py`). At the review gates I pushed back on things: catching the Sandusky ownership pattern, replacing a hand-picked Kettering survivor with a written rule (`ACQUISITIONS`), no account on two cards so approvals never go stale, and keeping notes out of change detection. To check the work, `--verify-after` compares the live CRM to a before snapshot and the answer key. It passed, revenue and AR were untouched everywhere, and the re-run showed 0 new proposals.
 
 ## What I'd build next
 - A confirmation for write results the API reports differently from what we sent; today they show up as "failed verification".
