@@ -39,6 +39,12 @@ python -m venv .venv
 4. Take the after snapshot, then run `pipeline.py --verify-after` → `VERIFY-AFTER: PASS` and `pipeline.py --check` → `RE-RUN CHECK: PASS - 0 new proposals`.
 5. Live change in `rules.py`, for example add a street abbreviation, change `NAME_FALLBACK_MIN_SCORE`, or flip an `ACQUISITIONS` entry. Then re-run the dry run, or `pytest`, to show the effect.
 
+## Review results (2026-12-11)
+- **28 decisions:** 26 approved, 2 rejected (the Union Square and Amberly Manor possible matches, whose create cards were then approved). No failed approvals. Log: `decisions.json`; snapshots: `snapshots/before_2026-12-11.json`, `snapshots/after_2026-12-11.json`.
+- `--verify-after` → **VERIFY-AFTER: PASS**
+- `--check` → **RE-RUN CHECK: PASS - 0 new proposals**
+- `pytest` → **44 passed**
+
 ## Source of truth per field
 
 | Field | Wins | How it's used |
