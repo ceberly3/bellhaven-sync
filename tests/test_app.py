@@ -35,6 +35,23 @@ def test_page_renders_all_cards_with_evidence(client):
     assert "/about" in html  # Kettering card cites the acquisition source
 
 
+def test_review_queue_and_collapsed_cards(client):
+    c, fake, _ = client
+    html = c.get("/").get_data(as_text=True)
+    assert 'id="queue"' in html and "Review queue (26)" in html
+    assert ">C01<" in html and ">C26<" in html and "C27" not in html
+    assert "Rename Sunny Acres Retirement Home to Bellhaven Willow Creek" in html
+    assert html.count('<details class="more">') == 26          # every card collapsed by default
+
+
+def test_decision_returns_to_queue(client):
+    c, fake, tmp = client
+    card = next(x for x in open_cards(fake) if x["type"] == "possible_match")
+    r = c.post(f"/reject/{card['id']}")
+    assert r.status_code == 302 and r.headers["Location"].endswith("/#queue")
+    assert fake.calls == []
+
+
 def test_approve_blocked_without_before_snapshot(client):
     c, fake, _ = client
     card = next(x for x in open_cards(fake) if x["title"].startswith("Rename: Sunny Acres"))

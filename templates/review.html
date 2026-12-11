@@ -29,6 +29,21 @@
   button.reject { background: #fff; color: #8a1c13; border-color: #8a1c13; }
   button:disabled { opacity: .45; cursor: not-allowed; }
   form { display: inline; }
+  .num { font-weight: 700; color: #2E5D50; margin-right: 8px; font-variant-numeric: tabular-nums; }
+  table.queue td { padding: 6px; font-size: 14px; }
+  table.queue td.num-cell { white-space: nowrap; width: 1%; }
+  table.queue td.type-cell { white-space: nowrap; color: #666; font-size: 12px; }
+  table.queue a { color: #2E5D50; }
+  .card .summary-line { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .card .summary-line h3 { margin: 0; flex: 1 1 420px; }
+  .card .summary-line .actions { margin-top: 0; }
+  details.more { margin-top: 8px; }
+  details.more > summary { font-size: 13px; }
+  details.more > summary .hide, details.more[open] > summary .show { display: none; }
+  details.more[open] > summary .hide { display: inline; }
+  details.more .body { margin-top: 8px; padding-top: 8px; border-top: 1px solid #eee; }
+  .card:target { outline: 2px solid #C9A227; }
+  #queue { scroll-margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -55,13 +70,35 @@
     {% if result.gaps %}<span class="pill warn">GAPS: {{ result.gaps|join('; ') }}</span>{% else %}<span class="pill good">No gaps</span>{% endif %}
   </div>
 
-  {% if not cards %}<h2>Nothing to review: re-run check passes (0 open cards).</h2>{% endif %}
+  {% if not cards %}<h2 id="queue">Nothing to review: re-run check passes (0 open cards).</h2>{% else %}
+    <h2 id="queue">Review queue ({{ cards|length }})</h2>
+    <div class="bar" style="display:block; padding:4px 10px">
+      <table class="queue">
+        {% for c in cards %}
+          <tr><td class="num-cell"><a href="#{{ c.id }}" class="num">{{ c.num }}</a></td>
+              <td>{{ c.summary }}</td>
+              <td class="type-cell">{{ type_label[c.type] }}</td>
+              <td class="num-cell"><a href="#{{ c.id }}">Go to card</a></td></tr>
+        {% endfor %}
+      </table>
+    </div>
+  {% endif %}
 
   {% set ns = namespace(last='') %}
   {% for c in cards %}
     {% if c.type != ns.last %}<h2>{{ type_label[c.type] }}</h2>{% set ns.last = c.type %}{% endif %}
     <div class="card" id="{{ c.id }}">
-      <h3><span class="type">{{ c.type }}</span>{{ c.title }}</h3>
+      <div class="summary-line">
+        <h3><span class="num">{{ c.num }}</span>{{ c.summary }}</h3>
+        <div class="actions">
+          <form method="post" action="/approve/{{ c.id }}"><button class="approve" {{ '' if before_ok else 'disabled' }}>
+            {{ 'Approve: same facility' if c.type == 'possible_match' else 'Approve and write' }}</button></form>
+          <form method="post" action="/reject/{{ c.id }}"><button class="reject">{{ 'Reject: not the same facility' if c.type == 'possible_match' else 'Reject' }}</button></form>
+        </div>
+      </div>
+      <details class="more"><summary><span class="show">Show details</span><span class="hide">Hide details</span></summary>
+      <div class="body">
+      <div style="font-size:14px; margin-bottom:4px"><span class="type">{{ c.type }}</span>{{ c.title }}</div>
       <div class="muted">card {{ c.id }}{% if c.location %} · <a href="{{ c.location.url }}" target="_blank">website page</a>{% endif %}
         {% if c.evidence and c.evidence.score is not none %} · match score {{ c.evidence.score }}/100{% endif %}</div>
       <b style="font-size:13px">Rule that fired</b>
@@ -101,12 +138,8 @@
       {% else %}
         <div class="muted">Approve writes nothing to the CRM: it records "same facility", and the next build turns it into a normal fix card.</div>
       {% endif %}
-
-      <div class="actions">
-        <form method="post" action="/approve/{{ c.id }}"><button class="approve" {{ '' if before_ok else 'disabled' }}>
-          {{ 'Approve: same facility' if c.type == 'possible_match' else 'Approve and write' }}</button></form>
-        <form method="post" action="/reject/{{ c.id }}"><button class="reject">{{ 'Reject: not the same facility' if c.type == 'possible_match' else 'Reject' }}</button></form>
       </div>
+      </details>
     </div>
   {% endfor %}
 
@@ -125,5 +158,13 @@
     {% endfor %}
   </table>
 </main>
+<script>
+  // After a decision the page opens at #queue. If a result banner is showing, scroll to it
+  // instead: it sits just above the queue, so both stay in view.
+  window.addEventListener("load", function () {
+    var flash = document.querySelector(".flash");
+    if (location.hash === "#queue" && flash) { flash.scrollIntoView({block: "start"}); }
+  });
+</script>
 </body>
 </html>
