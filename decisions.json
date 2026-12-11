@@ -1,0 +1,1130 @@
+{
+ "decisions": {
+  "a2deca86904d": {
+   "decision": "approved",
+   "card_type": "chow",
+   "title": "CHOW: Bellhaven of Marietta (Cedar Trail Communities -> Bellhaven)",
+   "accounts": [
+    "001A34WFSUYHCRBLFT"
+   ],
+   "slug": "bellhaven-of-marietta",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:12:47+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "POST /accounts -> created 001DBE1B2ED3C3CEEA (verified)",
+     "PATCH /accounts/001A34WFSUYHCRBLFT {'chow_current_account': '001DBE1B2ED3C3CEEA'} (verified)"
+    ],
+    "error": null,
+    "refs": {
+     "new": "001DBE1B2ED3C3CEEA"
+    }
+   }
+  },
+  "a8d5be1469e6": {
+   "decision": "approved",
+   "card_type": "chow",
+   "title": "CHOW: Bellhaven of Tiffin (Cedar Trail Communities -> Bellhaven)",
+   "accounts": [
+    "001U6RW32TY0WSXZZB"
+   ],
+   "slug": "bellhaven-of-tiffin",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:19:33+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "POST /accounts -> created 0017D5346B586E53C4 (verified)",
+     "PATCH /accounts/001U6RW32TY0WSXZZB {'chow_current_account': '0017D5346B586E53C4'} (verified)"
+    ],
+    "error": null,
+    "refs": {
+     "new": "0017D5346B586E53C4"
+    }
+   }
+  },
+  "d5ee1b41d057": {
+   "decision": "rejected",
+   "card_type": "possible_match",
+   "title": "Possible match: Bellhaven at Union Square (New Albany, OH) vs Union Square Senior Living (New Albany, OH, Juniper Point Healthcare)",
+   "accounts": [
+    "001GNU41AVXZRLLJ9P"
+   ],
+   "slug": "bellhaven-at-union-square",
+   "candidate": "001GNU41AVXZRLLJ9P",
+   "decided_at": "2026-12-11T17:20:54+00:00",
+   "result": null
+  },
+  "774cdaf6f33e": {
+   "decision": "rejected",
+   "card_type": "possible_match",
+   "title": "Possible match: Amberly Manor (Hudson, OH) vs Amberly Manor (Colorado Springs, CO, Juniper Point Healthcare)",
+   "accounts": [
+    "0015D74ZLRY810RGY5"
+   ],
+   "slug": "amberly-manor",
+   "candidate": "0015D74ZLRY810RGY5",
+   "decided_at": "2026-12-11T17:30:17+00:00",
+   "result": null
+  },
+  "2bf346533e90": {
+   "decision": "approved",
+   "card_type": "update",
+   "title": "Address: Bellhaven of Ashtabula",
+   "accounts": [
+    "001NXP9X46CWEPSLSV"
+   ],
+   "slug": "bellhaven-of-ashtabula",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:31:27+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/001NXP9X46CWEPSLSV {'billing_street': '3156 W Prospect Rd'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   }
+  },
+  "049972ca8767": {
+   "decision": "approved",
+   "card_type": "update",
+   "title": "Address: Bellhaven of Portsmouth",
+   "accounts": [
+    "001CF3LDWVRGL09P4F"
+   ],
+   "slug": "bellhaven-of-portsmouth",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:31:36+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/001CF3LDWVRGL09P4F {'billing_zip': '45662'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   }
+  },
+  "9232143abd8a": {
+   "decision": "approved",
+   "card_type": "update",
+   "title": "Re-parent: Bellhaven Crossings of Lima",
+   "accounts": [
+    "001LGFPBJY4N9MB6KL"
+   ],
+   "slug": "bellhaven-crossings-of-lima",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:31:43+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/001LGFPBJY4N9MB6KL {'parent_id': '0015QAPLGS3FVYEEEM'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   }
+  },
+  "ed5be16dfcd5": {
+   "decision": "approved",
+   "card_type": "update",
+   "title": "Re-parent: Bellhaven Meadows of Findlay",
+   "accounts": [
+    "001UKEFGADQ8YCZ4YM"
+   ],
+   "slug": "bellhaven-meadows-of-findlay",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:31:55+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/001UKEFGADQ8YCZ4YM {'parent_id': '0015QAPLGS3FVYEEEM'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   }
+  },
+  "1b4ace61477e": {
+   "decision": "approved",
+   "card_type": "update",
+   "title": "Rename + re-parent: Cedar Trail of Zanesville -> Bellhaven of Zanesville",
+   "accounts": [
+    "001H1JMVZWP46D5VUF"
+   ],
+   "slug": "bellhaven-of-zanesville",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:32:00+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/001H1JMVZWP46D5VUF {'name': 'Bellhaven of Zanesville', 'parent_id': '0015QAPLGS3FVYEEEM'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   }
+  },
+  "a7ba8b2fc848": {
+   "decision": "approved",
+   "card_type": "update",
+   "title": "Rename: Arbors at Bellhaven Dayton -> The Arbors at Bellhaven - Dayton",
+   "accounts": [
+    "0010KJFP601YNTZVDA"
+   ],
+   "slug": "the-arbors-at-bellhaven-dayton",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:32:04+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/0010KJFP601YNTZVDA {'name': 'The Arbors at Bellhaven - Dayton'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   }
+  },
+  "893fad96bc9c": {
+   "decision": "approved",
+   "card_type": "update",
+   "title": "Rename: Bellhaven Health Care Center of Ashland -> Bellhaven Healthcare Centre of Ashland",
+   "accounts": [
+    "001RJ0D7Z5MAZN5HX5"
+   ],
+   "slug": "bellhaven-healthcare-centre-of-ashland",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:32:08+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/001RJ0D7Z5MAZN5HX5 {'name': 'Bellhaven Healthcare Centre of Ashland'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   }
+  },
+  "821643f20d83": {
+   "decision": "approved",
+   "card_type": "update",
+   "title": "Rename: Bellhaven Rehab and Nursing of Grove City -> Bellhaven Rehabilitation & Nursing of Grove City",
+   "accounts": [
+    "001TZCSTBZFM6K5BGN"
+   ],
+   "slug": "bellhaven-rehabilitation-nursing-of-grove-city",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:32:11+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/001TZCSTBZFM6K5BGN {'name': 'Bellhaven Rehabilitation & Nursing of Grove City'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   }
+  },
+  "87e50fd61da4": {
+   "decision": "approved",
+   "card_type": "update",
+   "title": "Rename: Bellhaven of Sycamore Ridge -> Bellhaven at Sycamore Ridge",
+   "accounts": [
+    "00191H7JR16471SZ34"
+   ],
+   "slug": "bellhaven-at-sycamore-ridge",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:32:16+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/00191H7JR16471SZ34 {'name': 'Bellhaven at Sycamore Ridge'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   }
+  },
+  "2f1e9a4783bb": {
+   "decision": "approved",
+   "card_type": "update",
+   "title": "Rename: Chesterton Senior Commons -> Bellhaven of Chesterton",
+   "accounts": [
+    "0013NUZQHQUEZ8DXEG"
+   ],
+   "slug": "bellhaven-of-chesterton",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:32:22+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/0013NUZQHQUEZ8DXEG {'name': 'Bellhaven of Chesterton'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   }
+  },
+  "417f75def503": {
+   "decision": "approved",
+   "card_type": "update",
+   "title": "Rename: Riverbend Manor Care Center -> Bellhaven of Chagrin Falls",
+   "accounts": [
+    "001RJU1X4NBWC1Q0G7"
+   ],
+   "slug": "bellhaven-of-chagrin-falls",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:32:43+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/001RJU1X4NBWC1Q0G7 {'name': 'Bellhaven of Chagrin Falls'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   }
+  },
+  "0c6c0ee6bba9": {
+   "decision": "approved",
+   "card_type": "update",
+   "title": "Rename: Sunny Acres Retirement Home -> Bellhaven Willow Creek",
+   "accounts": [
+    "0017MN2JYAJBDS8WQZ"
+   ],
+   "slug": "bellhaven-willow-creek",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:32:49+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/0017MN2JYAJBDS8WQZ {'name': 'Bellhaven Willow Creek'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   }
+  },
+  "a381b1e90256": {
+   "decision": "approved",
+   "card_type": "duplicate_group",
+   "title": "Duplicates at 1120 W Main St, Owosso: survivor Bellhaven of Owosso (keep Bellhaven of Owosso as is); 1 duplicate(s)",
+   "accounts": [
+    "001EGU7BMJ942ZTRE6",
+    "001QU150PM4Z15UA71"
+   ],
+   "slug": "bellhaven-of-owosso",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:32:55+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/001QU150PM4Z15UA71 {'duplicate_of_account': '001EGU7BMJ942ZTRE6', 'status': 'Inactive'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   }
+  },
+  "450d8db57baf": {
+   "decision": "approved",
+   "card_type": "duplicate_group",
+   "title": "Duplicates at 1420 Harbor Point Dr, Port Clinton: survivor Bellhaven of Port Clinton (keep Bellhaven of Port Clinton as is); 1 duplicate(s)",
+   "accounts": [
+    "001UELXDAKFRKB8932",
+    "001JD2MWRA74LTSN24"
+   ],
+   "slug": "bellhaven-of-port-clinton",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:33:00+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/001JD2MWRA74LTSN24 {'duplicate_of_account': '001UELXDAKFRKB8932', 'status': 'Inactive'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   }
+  },
+  "7c565baa6b92": {
+   "decision": "approved",
+   "card_type": "duplicate_group",
+   "title": "Duplicates at 3313 Wilmington Pike, Kettering: survivor Kettering Care Centre (Rename + re-parent: Kettering Care Centre -> Bellhaven of Kettering); 2 duplicate(s)",
+   "accounts": [
+    "001WR41PYNWXCAE2X4",
+    "0016KTS1UAWBRXS09J",
+    "001B7XZAA3AFALS9GP"
+   ],
+   "slug": "bellhaven-of-kettering",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:33:06+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/001WR41PYNWXCAE2X4 {'name': 'Bellhaven of Kettering', 'parent_id': '0015QAPLGS3FVYEEEM'} (verified)",
+     "PATCH /accounts/0016KTS1UAWBRXS09J {'duplicate_of_account': '001WR41PYNWXCAE2X4', 'status': 'Inactive'} (verified)",
+     "PATCH /accounts/001B7XZAA3AFALS9GP {'duplicate_of_account': '001WR41PYNWXCAE2X4', 'status': 'Inactive'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   }
+  },
+  "5356186e83e3": {
+   "decision": "approved",
+   "card_type": "duplicate_group",
+   "title": "Duplicates at 4930 W Lake Rd, Erie: survivor Bellhaven Shores of Erie (keep Bellhaven Shores of Erie as is); 1 duplicate(s)",
+   "accounts": [
+    "001CVBBCSDM7YHN220",
+    "001BLYF02K97SZLZHH"
+   ],
+   "slug": "bellhaven-shores-of-erie",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:33:11+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/001BLYF02K97SZLZHH {'duplicate_of_account': '001CVBBCSDM7YHN220', 'status': 'Inactive'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   }
+  },
+  "991c7d08e9ab": {
+   "decision": "approved",
+   "card_type": "duplicate_group",
+   "title": "Duplicates at 750 Stewart Rd, Monroe: survivor Bellhaven Gardens of Monroe (keep Bellhaven Gardens of Monroe as is); 2 duplicate(s)",
+   "accounts": [
+    "001U1750VLVJAGG1S5",
+    "0011AB44D05WLA9HTX",
+    "00159PL81N38KM4FHM"
+   ],
+   "slug": "bellhaven-gardens-of-monroe",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:33:18+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/0011AB44D05WLA9HTX {'duplicate_of_account': '001U1750VLVJAGG1S5', 'status': 'Inactive'} (verified)",
+     "PATCH /accounts/00159PL81N38KM4FHM {'duplicate_of_account': '001U1750VLVJAGG1S5', 'status': 'Inactive'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   }
+  },
+  "76e6d50bd2b8": {
+   "decision": "approved",
+   "card_type": "chow_link",
+   "title": "CHOW link: Bellhaven of Sandusky -> Millstone Care of Sandusky (Millstone Health Partners)",
+   "accounts": [
+    "001SXSF4ELF0Z2LGDM"
+   ],
+   "slug": null,
+   "candidate": null,
+   "decided_at": "2026-12-11T17:33:22+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/001SXSF4ELF0Z2LGDM {'chow_current_account': '0017JP8Z1UQ763BVK3'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   }
+  },
+  "821d8d1c710a": {
+   "decision": "approved",
+   "card_type": "orphan_review",
+   "title": "Orphan: Bellhaven Care Center of Alliance (Alliance, OH) -> Needs Review",
+   "accounts": [
+    "00116ETS45BL7DTQP7"
+   ],
+   "slug": null,
+   "candidate": null,
+   "decided_at": "2026-12-11T17:33:26+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/00116ETS45BL7DTQP7 {'status': 'Needs Review'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   }
+  },
+  "4e1cacf93e6b": {
+   "decision": "approved",
+   "card_type": "orphan_review",
+   "title": "Orphan: Bellhaven of Coldwater (Coldwater, MI) -> Needs Review",
+   "accounts": [
+    "0016PVXH4B25HWR7QE"
+   ],
+   "slug": null,
+   "candidate": null,
+   "decided_at": "2026-12-11T17:33:34+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/0016PVXH4B25HWR7QE {'status': 'Needs Review'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   }
+  },
+  "b1dbe4e46db7": {
+   "decision": "approved",
+   "card_type": "create",
+   "title": "Create: Amberly Manor (Hudson, OH)",
+   "accounts": [],
+   "slug": "amberly-manor",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:33:40+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "POST /accounts -> created 001A29B3F538BB0BE5 (verified)"
+    ],
+    "error": null,
+    "refs": {
+     "new": "001A29B3F538BB0BE5"
+    }
+   }
+  },
+  "8a70af650deb": {
+   "decision": "approved",
+   "card_type": "create",
+   "title": "Create: Bellhaven at Union Square (New Albany, OH)",
+   "accounts": [],
+   "slug": "bellhaven-at-union-square",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:33:44+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "POST /accounts -> created 001AAD20C510C31A7C (verified)"
+    ],
+    "error": null,
+    "refs": {
+     "new": "001AAD20C510C31A7C"
+    }
+   }
+  },
+  "31726962b685": {
+   "decision": "approved",
+   "card_type": "create",
+   "title": "Create: Bellhaven of Batavia (Batavia, OH)",
+   "accounts": [],
+   "slug": "bellhaven-of-batavia",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:33:48+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "POST /accounts -> created 00115757B06C9B09BB (verified)"
+    ],
+    "error": null,
+    "refs": {
+     "new": "00115757B06C9B09BB"
+    }
+   }
+  },
+  "6013dee43152": {
+   "decision": "approved",
+   "card_type": "create",
+   "title": "Create: Bellhaven of Carlisle (Carlisle, PA)",
+   "accounts": [],
+   "slug": "bellhaven-of-carlisle",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:33:52+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "POST /accounts -> created 00169AA72E8A5F8EB3 (verified)"
+    ],
+    "error": null,
+    "refs": {
+     "new": "00169AA72E8A5F8EB3"
+    }
+   }
+  }
+ },
+ "history": [
+  {
+   "decision": "approved",
+   "card_type": "chow",
+   "title": "CHOW: Bellhaven of Marietta (Cedar Trail Communities -> Bellhaven)",
+   "accounts": [
+    "001A34WFSUYHCRBLFT"
+   ],
+   "slug": "bellhaven-of-marietta",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:12:47+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "POST /accounts -> created 001DBE1B2ED3C3CEEA (verified)",
+     "PATCH /accounts/001A34WFSUYHCRBLFT {'chow_current_account': '001DBE1B2ED3C3CEEA'} (verified)"
+    ],
+    "error": null,
+    "refs": {
+     "new": "001DBE1B2ED3C3CEEA"
+    }
+   },
+   "id": "a2deca86904d",
+   "event": "approved"
+  },
+  {
+   "decision": "approved",
+   "card_type": "chow",
+   "title": "CHOW: Bellhaven of Tiffin (Cedar Trail Communities -> Bellhaven)",
+   "accounts": [
+    "001U6RW32TY0WSXZZB"
+   ],
+   "slug": "bellhaven-of-tiffin",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:19:33+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "POST /accounts -> created 0017D5346B586E53C4 (verified)",
+     "PATCH /accounts/001U6RW32TY0WSXZZB {'chow_current_account': '0017D5346B586E53C4'} (verified)"
+    ],
+    "error": null,
+    "refs": {
+     "new": "0017D5346B586E53C4"
+    }
+   },
+   "id": "a8d5be1469e6",
+   "event": "approved"
+  },
+  {
+   "decision": "rejected",
+   "card_type": "possible_match",
+   "title": "Possible match: Bellhaven at Union Square (New Albany, OH) vs Union Square Senior Living (New Albany, OH, Juniper Point Healthcare)",
+   "accounts": [
+    "001GNU41AVXZRLLJ9P"
+   ],
+   "slug": "bellhaven-at-union-square",
+   "candidate": "001GNU41AVXZRLLJ9P",
+   "decided_at": "2026-12-11T17:20:54+00:00",
+   "result": null,
+   "id": "d5ee1b41d057",
+   "event": "rejected"
+  },
+  {
+   "decision": "rejected",
+   "card_type": "possible_match",
+   "title": "Possible match: Amberly Manor (Hudson, OH) vs Amberly Manor (Colorado Springs, CO, Juniper Point Healthcare)",
+   "accounts": [
+    "0015D74ZLRY810RGY5"
+   ],
+   "slug": "amberly-manor",
+   "candidate": "0015D74ZLRY810RGY5",
+   "decided_at": "2026-12-11T17:30:17+00:00",
+   "result": null,
+   "id": "774cdaf6f33e",
+   "event": "rejected"
+  },
+  {
+   "decision": "approved",
+   "card_type": "update",
+   "title": "Address: Bellhaven of Ashtabula",
+   "accounts": [
+    "001NXP9X46CWEPSLSV"
+   ],
+   "slug": "bellhaven-of-ashtabula",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:31:27+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/001NXP9X46CWEPSLSV {'billing_street': '3156 W Prospect Rd'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   },
+   "id": "2bf346533e90",
+   "event": "approved"
+  },
+  {
+   "decision": "approved",
+   "card_type": "update",
+   "title": "Address: Bellhaven of Portsmouth",
+   "accounts": [
+    "001CF3LDWVRGL09P4F"
+   ],
+   "slug": "bellhaven-of-portsmouth",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:31:36+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/001CF3LDWVRGL09P4F {'billing_zip': '45662'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   },
+   "id": "049972ca8767",
+   "event": "approved"
+  },
+  {
+   "decision": "approved",
+   "card_type": "update",
+   "title": "Re-parent: Bellhaven Crossings of Lima",
+   "accounts": [
+    "001LGFPBJY4N9MB6KL"
+   ],
+   "slug": "bellhaven-crossings-of-lima",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:31:43+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/001LGFPBJY4N9MB6KL {'parent_id': '0015QAPLGS3FVYEEEM'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   },
+   "id": "9232143abd8a",
+   "event": "approved"
+  },
+  {
+   "decision": "approved",
+   "card_type": "update",
+   "title": "Re-parent: Bellhaven Meadows of Findlay",
+   "accounts": [
+    "001UKEFGADQ8YCZ4YM"
+   ],
+   "slug": "bellhaven-meadows-of-findlay",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:31:55+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/001UKEFGADQ8YCZ4YM {'parent_id': '0015QAPLGS3FVYEEEM'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   },
+   "id": "ed5be16dfcd5",
+   "event": "approved"
+  },
+  {
+   "decision": "approved",
+   "card_type": "update",
+   "title": "Rename + re-parent: Cedar Trail of Zanesville -> Bellhaven of Zanesville",
+   "accounts": [
+    "001H1JMVZWP46D5VUF"
+   ],
+   "slug": "bellhaven-of-zanesville",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:32:00+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/001H1JMVZWP46D5VUF {'name': 'Bellhaven of Zanesville', 'parent_id': '0015QAPLGS3FVYEEEM'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   },
+   "id": "1b4ace61477e",
+   "event": "approved"
+  },
+  {
+   "decision": "approved",
+   "card_type": "update",
+   "title": "Rename: Arbors at Bellhaven Dayton -> The Arbors at Bellhaven - Dayton",
+   "accounts": [
+    "0010KJFP601YNTZVDA"
+   ],
+   "slug": "the-arbors-at-bellhaven-dayton",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:32:04+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/0010KJFP601YNTZVDA {'name': 'The Arbors at Bellhaven - Dayton'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   },
+   "id": "a7ba8b2fc848",
+   "event": "approved"
+  },
+  {
+   "decision": "approved",
+   "card_type": "update",
+   "title": "Rename: Bellhaven Health Care Center of Ashland -> Bellhaven Healthcare Centre of Ashland",
+   "accounts": [
+    "001RJ0D7Z5MAZN5HX5"
+   ],
+   "slug": "bellhaven-healthcare-centre-of-ashland",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:32:08+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/001RJ0D7Z5MAZN5HX5 {'name': 'Bellhaven Healthcare Centre of Ashland'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   },
+   "id": "893fad96bc9c",
+   "event": "approved"
+  },
+  {
+   "decision": "approved",
+   "card_type": "update",
+   "title": "Rename: Bellhaven Rehab and Nursing of Grove City -> Bellhaven Rehabilitation & Nursing of Grove City",
+   "accounts": [
+    "001TZCSTBZFM6K5BGN"
+   ],
+   "slug": "bellhaven-rehabilitation-nursing-of-grove-city",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:32:11+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/001TZCSTBZFM6K5BGN {'name': 'Bellhaven Rehabilitation & Nursing of Grove City'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   },
+   "id": "821643f20d83",
+   "event": "approved"
+  },
+  {
+   "decision": "approved",
+   "card_type": "update",
+   "title": "Rename: Bellhaven of Sycamore Ridge -> Bellhaven at Sycamore Ridge",
+   "accounts": [
+    "00191H7JR16471SZ34"
+   ],
+   "slug": "bellhaven-at-sycamore-ridge",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:32:16+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/00191H7JR16471SZ34 {'name': 'Bellhaven at Sycamore Ridge'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   },
+   "id": "87e50fd61da4",
+   "event": "approved"
+  },
+  {
+   "decision": "approved",
+   "card_type": "update",
+   "title": "Rename: Chesterton Senior Commons -> Bellhaven of Chesterton",
+   "accounts": [
+    "0013NUZQHQUEZ8DXEG"
+   ],
+   "slug": "bellhaven-of-chesterton",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:32:22+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/0013NUZQHQUEZ8DXEG {'name': 'Bellhaven of Chesterton'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   },
+   "id": "2f1e9a4783bb",
+   "event": "approved"
+  },
+  {
+   "decision": "approved",
+   "card_type": "update",
+   "title": "Rename: Riverbend Manor Care Center -> Bellhaven of Chagrin Falls",
+   "accounts": [
+    "001RJU1X4NBWC1Q0G7"
+   ],
+   "slug": "bellhaven-of-chagrin-falls",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:32:43+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/001RJU1X4NBWC1Q0G7 {'name': 'Bellhaven of Chagrin Falls'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   },
+   "id": "417f75def503",
+   "event": "approved"
+  },
+  {
+   "decision": "approved",
+   "card_type": "update",
+   "title": "Rename: Sunny Acres Retirement Home -> Bellhaven Willow Creek",
+   "accounts": [
+    "0017MN2JYAJBDS8WQZ"
+   ],
+   "slug": "bellhaven-willow-creek",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:32:49+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/0017MN2JYAJBDS8WQZ {'name': 'Bellhaven Willow Creek'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   },
+   "id": "0c6c0ee6bba9",
+   "event": "approved"
+  },
+  {
+   "decision": "approved",
+   "card_type": "duplicate_group",
+   "title": "Duplicates at 1120 W Main St, Owosso: survivor Bellhaven of Owosso (keep Bellhaven of Owosso as is); 1 duplicate(s)",
+   "accounts": [
+    "001EGU7BMJ942ZTRE6",
+    "001QU150PM4Z15UA71"
+   ],
+   "slug": "bellhaven-of-owosso",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:32:55+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/001QU150PM4Z15UA71 {'duplicate_of_account': '001EGU7BMJ942ZTRE6', 'status': 'Inactive'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   },
+   "id": "a381b1e90256",
+   "event": "approved"
+  },
+  {
+   "decision": "approved",
+   "card_type": "duplicate_group",
+   "title": "Duplicates at 1420 Harbor Point Dr, Port Clinton: survivor Bellhaven of Port Clinton (keep Bellhaven of Port Clinton as is); 1 duplicate(s)",
+   "accounts": [
+    "001UELXDAKFRKB8932",
+    "001JD2MWRA74LTSN24"
+   ],
+   "slug": "bellhaven-of-port-clinton",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:33:00+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/001JD2MWRA74LTSN24 {'duplicate_of_account': '001UELXDAKFRKB8932', 'status': 'Inactive'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   },
+   "id": "450d8db57baf",
+   "event": "approved"
+  },
+  {
+   "decision": "approved",
+   "card_type": "duplicate_group",
+   "title": "Duplicates at 3313 Wilmington Pike, Kettering: survivor Kettering Care Centre (Rename + re-parent: Kettering Care Centre -> Bellhaven of Kettering); 2 duplicate(s)",
+   "accounts": [
+    "001WR41PYNWXCAE2X4",
+    "0016KTS1UAWBRXS09J",
+    "001B7XZAA3AFALS9GP"
+   ],
+   "slug": "bellhaven-of-kettering",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:33:06+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/001WR41PYNWXCAE2X4 {'name': 'Bellhaven of Kettering', 'parent_id': '0015QAPLGS3FVYEEEM'} (verified)",
+     "PATCH /accounts/0016KTS1UAWBRXS09J {'duplicate_of_account': '001WR41PYNWXCAE2X4', 'status': 'Inactive'} (verified)",
+     "PATCH /accounts/001B7XZAA3AFALS9GP {'duplicate_of_account': '001WR41PYNWXCAE2X4', 'status': 'Inactive'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   },
+   "id": "7c565baa6b92",
+   "event": "approved"
+  },
+  {
+   "decision": "approved",
+   "card_type": "duplicate_group",
+   "title": "Duplicates at 4930 W Lake Rd, Erie: survivor Bellhaven Shores of Erie (keep Bellhaven Shores of Erie as is); 1 duplicate(s)",
+   "accounts": [
+    "001CVBBCSDM7YHN220",
+    "001BLYF02K97SZLZHH"
+   ],
+   "slug": "bellhaven-shores-of-erie",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:33:11+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/001BLYF02K97SZLZHH {'duplicate_of_account': '001CVBBCSDM7YHN220', 'status': 'Inactive'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   },
+   "id": "5356186e83e3",
+   "event": "approved"
+  },
+  {
+   "decision": "approved",
+   "card_type": "duplicate_group",
+   "title": "Duplicates at 750 Stewart Rd, Monroe: survivor Bellhaven Gardens of Monroe (keep Bellhaven Gardens of Monroe as is); 2 duplicate(s)",
+   "accounts": [
+    "001U1750VLVJAGG1S5",
+    "0011AB44D05WLA9HTX",
+    "00159PL81N38KM4FHM"
+   ],
+   "slug": "bellhaven-gardens-of-monroe",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:33:18+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/0011AB44D05WLA9HTX {'duplicate_of_account': '001U1750VLVJAGG1S5', 'status': 'Inactive'} (verified)",
+     "PATCH /accounts/00159PL81N38KM4FHM {'duplicate_of_account': '001U1750VLVJAGG1S5', 'status': 'Inactive'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   },
+   "id": "991c7d08e9ab",
+   "event": "approved"
+  },
+  {
+   "decision": "approved",
+   "card_type": "chow_link",
+   "title": "CHOW link: Bellhaven of Sandusky -> Millstone Care of Sandusky (Millstone Health Partners)",
+   "accounts": [
+    "001SXSF4ELF0Z2LGDM"
+   ],
+   "slug": null,
+   "candidate": null,
+   "decided_at": "2026-12-11T17:33:22+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/001SXSF4ELF0Z2LGDM {'chow_current_account': '0017JP8Z1UQ763BVK3'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   },
+   "id": "76e6d50bd2b8",
+   "event": "approved"
+  },
+  {
+   "decision": "approved",
+   "card_type": "orphan_review",
+   "title": "Orphan: Bellhaven Care Center of Alliance (Alliance, OH) -> Needs Review",
+   "accounts": [
+    "00116ETS45BL7DTQP7"
+   ],
+   "slug": null,
+   "candidate": null,
+   "decided_at": "2026-12-11T17:33:26+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/00116ETS45BL7DTQP7 {'status': 'Needs Review'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   },
+   "id": "821d8d1c710a",
+   "event": "approved"
+  },
+  {
+   "decision": "approved",
+   "card_type": "orphan_review",
+   "title": "Orphan: Bellhaven of Coldwater (Coldwater, MI) -> Needs Review",
+   "accounts": [
+    "0016PVXH4B25HWR7QE"
+   ],
+   "slug": null,
+   "candidate": null,
+   "decided_at": "2026-12-11T17:33:34+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "PATCH /accounts/0016PVXH4B25HWR7QE {'status': 'Needs Review'} (verified)"
+    ],
+    "error": null,
+    "refs": {}
+   },
+   "id": "4e1cacf93e6b",
+   "event": "approved"
+  },
+  {
+   "decision": "approved",
+   "card_type": "create",
+   "title": "Create: Amberly Manor (Hudson, OH)",
+   "accounts": [],
+   "slug": "amberly-manor",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:33:40+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "POST /accounts -> created 001A29B3F538BB0BE5 (verified)"
+    ],
+    "error": null,
+    "refs": {
+     "new": "001A29B3F538BB0BE5"
+    }
+   },
+   "id": "b1dbe4e46db7",
+   "event": "approved"
+  },
+  {
+   "decision": "approved",
+   "card_type": "create",
+   "title": "Create: Bellhaven at Union Square (New Albany, OH)",
+   "accounts": [],
+   "slug": "bellhaven-at-union-square",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:33:44+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "POST /accounts -> created 001AAD20C510C31A7C (verified)"
+    ],
+    "error": null,
+    "refs": {
+     "new": "001AAD20C510C31A7C"
+    }
+   },
+   "id": "8a70af650deb",
+   "event": "approved"
+  },
+  {
+   "decision": "approved",
+   "card_type": "create",
+   "title": "Create: Bellhaven of Batavia (Batavia, OH)",
+   "accounts": [],
+   "slug": "bellhaven-of-batavia",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:33:48+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "POST /accounts -> created 00115757B06C9B09BB (verified)"
+    ],
+    "error": null,
+    "refs": {
+     "new": "00115757B06C9B09BB"
+    }
+   },
+   "id": "31726962b685",
+   "event": "approved"
+  },
+  {
+   "decision": "approved",
+   "card_type": "create",
+   "title": "Create: Bellhaven of Carlisle (Carlisle, PA)",
+   "accounts": [],
+   "slug": "bellhaven-of-carlisle",
+   "candidate": null,
+   "decided_at": "2026-12-11T17:33:52+00:00",
+   "result": {
+    "ok": true,
+    "steps": [
+     "POST /accounts -> created 00169AA72E8A5F8EB3 (verified)"
+    ],
+    "error": null,
+    "refs": {
+     "new": "00169AA72E8A5F8EB3"
+    }
+   },
+   "id": "6013dee43152",
+   "event": "approved"
+  }
+ ]
+}
