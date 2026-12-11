@@ -135,11 +135,7 @@ Read-only. It compares the live CRM to today's before snapshot and `answer_key.j
 Full expected end state: [`answer_key.md`](answer_key.md) / `answer_key.json`. 25 accounts change and 6 are created; 16 family accounts stay as they are.
 
 ## How I used AI
-_(Charlie to write: directing Claude Code, the review gates, and what you checked yourself.)_ Draft points:
-- Explore, then plan, before any code. Website and CRM findings and the plan were reviewed before building.
-- An **answer key** was written from a GET-only pull *before* the matcher existed, then used as a one-time gate (`--verify-key`). It was mutation-tested: a deliberately wrong key fails.
-- Review gates caught real issues: the Sandusky pattern, Kettering's survivor (moved from a hand-pick to the documented ACQUISITIONS rule), duplicate groups as one card, notes excluded from change detection.
-- A hard rule of no test writes to the graded CRM. Every write path is exercised against an in-memory fake CRM instead (`tests/fake_crm.py`).
+Claude Code wrote the code. I directed it in small, gated steps and used Claude chat as a second reviewer on each step. Before any code existed, I had it explore the website and CRM read-only and write an answer key of the expected end state, which became a pass/fail gate for the pipeline (`--verify-key`, mutation-tested so a wrong key fails). I set a hard rule of no test writes to the graded CRM, so every write path is tested against an in-memory fake CRM (`tests/fake_crm.py`). At the review gates I pushed back on things: catching the Sandusky ownership pattern, replacing a hand-picked Kettering survivor with a written rule (`ACQUISITIONS`), one card per account so approvals never go stale, and keeping notes out of change detection. To check the work, `--verify-after` compares the live CRM to a before snapshot and the answer key. It passed, revenue and AR were untouched everywhere, and the re-run showed 0 new proposals.
 
 ## What I'd build next
 - A confirmation for write results the API reports differently from what we sent; today they show up as "failed verification".
